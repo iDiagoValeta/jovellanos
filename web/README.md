@@ -175,7 +175,8 @@ on the map: a solid diamond (justified), a cross (unjustified), a half-filled di
 (misleading), a hollow one (no data).
 
 The empty state shows Justice's arm holding the scales, cut out of an engraving by Jacob Matham
-after Hendrick Goltzius (1597, CC0), entering from the right edge with fine SVG rays turning very
+after Hendrick Goltzius (1597, CC0; one cord of the left-hand pan, cut off by the scan's edge,
+restored digitally), entering from the right edge with fine SVG rays turning very
 slowly behind it (still with reduced motion). The rays fade out radially and are hidden behind
 the arm and the scales by a small silhouette mask (`src/assets/scales-silhouette.webp`). The
 cut-out is one alpha-only WebP (`src/assets/justitia-scales.webp`, 1251 px wide, 16 alpha

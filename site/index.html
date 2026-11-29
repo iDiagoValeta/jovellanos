@@ -6,7 +6,7 @@
     <!-- Everything is served from this site: no third-party request of any kind. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="dark light" />
@@ -23,8 +23,8 @@
     <link rel="stylesheet" href="style.css" />
     <!--
       Applies the theme chosen in this tab before the first paint, then wires the screens (current
-      link, focus, arrow keys), the phone menu, the theme toggle, the copy buttons and the engraving's
-      pause and pointer depth.
+      link, focus, arrow keys), the phone menu, the theme toggle, the copy buttons, the demo video's
+      loading and the engraving's pause and pointer depth.
     -->
     <script src="site.js"></script>
 
@@ -157,17 +157,22 @@
             </ol>
           </div>
           <!--
-            Each capture exists in both themes; only the one that matches the page's theme shows, and
-            lazy loading means only that one is downloaded, once this screen is open. Phones get a
-            phone capture instead of the desktop one. Every capture opens at full size.
+            The demo: a real verification recorded from the app, captions in Spanish. The video and its
+            poster load only once this screen is shown (site.js moves data-src and data-poster into place),
+            and it never plays by itself. Phones with the height for it get a thumbnail of the phone
+            capture instead; each phone capture exists in both themes and only the theme's own one shows.
           -->
           <div class="col shots">
             <figure class="shot shot-wide">
               <div class="frame">
-                <a class="zoom shot-dark" href="img/trace-dark.webp"><img src="img/trace-dark.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Un dictamen de Jovellanos: a la izquierda, el historial de afirmaciones; en el centro, las fuentes citadas con su serie del INE, periodo y valor; a la derecha, el mapa de la investigación, de la Encuesta de Población Activa al veredicto «Justificada»." /></a>
-                <a class="zoom shot-light" href="img/trace-light.webp"><img src="img/trace-light.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Un dictamen de Jovellanos: a la izquierda, el historial de afirmaciones; en el centro, las fuentes citadas con su serie del INE, periodo y valor; a la derecha, el mapa de la investigación, de la Encuesta de Población Activa al veredicto «Justificada»." /></a>
+                <video class="demo" controls muted playsinline preload="metadata" width="1920" height="1080" data-poster="video/jovellanos-demo-poster.jpg">
+                  <source data-src="video/jovellanos-demo-1080p.mp4" type="video/mp4" />
+                </video>
               </div>
-              <figcaption>El mapa de la investigación: cada cifra es una estación y el veredicto, la última parada.</figcaption>
+              <figcaption>
+                Una verificación real, de la afirmación al dictamen y la conversación, con las esperas aceleradas.
+                <a href="video/jovellanos-demo-1440p.mp4">Ver en máxima resolución</a>
+              </figcaption>
             </figure>
             <figure class="shot shot-phone">
               <div class="frame">
@@ -207,12 +212,15 @@
               </div>
             </div>
           </div>
-          <div class="art art-scales" aria-hidden="true">
+          <div class="art art-whole" aria-hidden="true">
+            <svg class="rays" aria-hidden="true" viewBox="0 0 2100 2100" preserveAspectRatio="xMidYMid meet" focusable="false"><g class="rays-turn"><use href="#rays-p" /></g></svg>
             <div class="rig">
+              <span class="ly ly-arm"></span>
               <div class="beam-g">
+                <span class="ly ly-beam ly-paper"></span>
                 <span class="ly ly-beam"></span>
                 <div class="pan-g pan-l"><span class="ly ly-pan-l"></span></div>
-                <div class="pan-g pan-r"><span class="ly ly-pan-r"></span></div>
+                <div class="pan-g pan-r"><span class="ly ly-pan-r ly-paper"></span><span class="ly ly-pan-r"></span></div>
               </div>
             </div>
           </div>
@@ -382,7 +390,8 @@ MODEL_NAME=&lt;modelo&gt;</code></pre>
                 <strong>Grabado.</strong> <cite>Rechtvaardigheid (Justitia)</cite>, de Jacob Matham a partir de
                 Hendrick Goltzius, 1597. Rijksmuseum, vía
                 <a href="https://commons.wikimedia.org/wiki/File:Rechtvaardigheid_(Justitia),_RP-P-OB-27.124.jpg">Wikimedia Commons</a>.
-                Dominio público (CC0).
+                Dominio público (CC0). Una cuerda del platillo izquierdo, cortada por el borde del escaneo, está
+                restaurada digitalmente.
               </li>
               <li>
                 <strong>Tipografías.</strong> Oswald (The Oswald Project Authors), EB Garamond (The EB Garamond
@@ -398,12 +407,15 @@ MODEL_NAME=&lt;modelo&gt;</code></pre>
             </ul>
             <p lang="en" class="en">A local fact-checker for claims about Spain, on official INE data. Free and open source.</p>
           </div>
-          <div class="art art-scales" aria-hidden="true">
+          <div class="art art-whole" aria-hidden="true">
+            <svg class="rays" aria-hidden="true" viewBox="0 0 2100 2100" preserveAspectRatio="xMidYMid meet" focusable="false"><g class="rays-turn"><use href="#rays-p" /></g></svg>
             <div class="rig">
+              <span class="ly ly-arm"></span>
               <div class="beam-g">
+                <span class="ly ly-beam ly-paper"></span>
                 <span class="ly ly-beam"></span>
                 <div class="pan-g pan-l"><span class="ly ly-pan-l"></span></div>
-                <div class="pan-g pan-r"><span class="ly ly-pan-r"></span></div>
+                <div class="pan-g pan-r"><span class="ly ly-pan-r ly-paper"></span><span class="ly ly-pan-r"></span></div>
               </div>
             </div>
           </div>

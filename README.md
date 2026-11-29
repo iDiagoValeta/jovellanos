@@ -15,6 +15,11 @@ no analytics). An `/aviso` page says what a verdict covers and what is stored wh
 investigation is drawn, live, as a transit map in a side panel: every figure is a station traced back to its INE series, and the verdict is the terminus.
 The text of the interface and of the verdicts is in Spanish.
 
+[![Demo: a claim checked live with its map, the verdict with its sources, and a follow-up question (70 s, captions in Spanish)](site/video/jovellanos-demo-poster.jpg)](https://idiagovaleta.github.io/jovellanos/video/jovellanos-demo-1440p.mp4)
+
+A real verification, recorded from the app: [watch the demo](https://idiagovaleta.github.io/jovellanos/video/jovellanos-demo-1440p.mp4)
+(2560 × 1440, 70 s, waits sped up and labelled, captions in Spanish).
+
 ## How it works
 
 ```mermaid
@@ -165,7 +170,9 @@ third-party notices are in [NOTICE](NOTICE).
 
 The illustration on the home page is a cut-out of *Rechtvaardigheid (Justitia)*, an engraving by
 Jacob Matham after Hendrick Goltzius, 1597, Rijksmuseum (object number RP-P-OB-27.124), taken from
-[Wikimedia Commons](https://commons.wikimedia.org/) and in the public domain (CC0).
+[Wikimedia Commons](https://commons.wikimedia.org/) and in the public domain (CC0). One cord of the
+left-hand pan, which ran past the edge of the scanned print, was restored digitally from the
+engraving's own lines.
 
 ## Documentation
 

@@ -76,6 +76,25 @@
     }
   }
 
+  // The demo video and its poster load the first time their screen is shown with the video in view
+  // (a phone shows a capture instead), never with the page; a screen that is left pauses its video.
+  function showMedia(screen) {
+    for (const video of document.querySelectorAll("video")) {
+      if (!screen.contains(video)) {
+        video.pause();
+        continue;
+      }
+      if (!video.dataset.poster || video.offsetParent === null) continue;
+      video.poster = video.dataset.poster;
+      delete video.dataset.poster;
+      for (const source of video.querySelectorAll("source[data-src]")) {
+        source.src = source.dataset.src;
+        delete source.dataset.src;
+      }
+      video.load();
+    }
+  }
+
   // The screens. The browser switches them (fragment links and :target), keeps the history and
   // opens deep links; this marks the current link, moves focus to the new screen's title for
   // screen readers, and adds the arrow keys and the phone menu. The tab's title stays
@@ -105,6 +124,7 @@
       }
       if (now) now.textContent = name;
       closeMenu();
+      showMedia(screen);
       if (moveFocus) {
         window.scrollTo(0, 0);
         screen.querySelector("h1")?.focus({ preventScroll: true });
