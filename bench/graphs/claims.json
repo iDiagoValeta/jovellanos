@@ -1,0 +1,341 @@
+{
+  "note": "Claims for the graph bench (bench/graphs/run.ts). The first 29 are copied from the tuning and held-out evaluation sets; the rest are written to stress the investigation map. No ground truth: the bench checks the maps, not the verdicts.",
+  "claims": [
+    {
+      "id": "paro-ultimo",
+      "claim": "La tasa de paro en España es superior al 10%.",
+      "intent": "unemployment",
+      "source": "eval-tuning"
+    },
+    {
+      "id": "paro-baja-un-punto",
+      "claim": "El paro ha bajado más de un punto porcentual en el último año.",
+      "intent": "unemployment",
+      "source": "eval-tuning"
+    },
+    {
+      "id": "paro-periodo-viejo",
+      "claim": "La tasa de paro en España es del 9,87%.",
+      "intent": "unemployment",
+      "source": "eval-tuning"
+    },
+    {
+      "id": "paro-juvenil",
+      "claim": "El paro juvenil, el de los menores de 25 años, supera el 30%.",
+      "intent": "unemployment",
+      "source": "eval-tuning"
+    },
+    {
+      "id": "paro-andalucia-euskadi",
+      "claim": "La tasa de paro en Andalucía es más del doble que en el País Vasco.",
+      "intent": "regional",
+      "source": "eval-tuning"
+    },
+    {
+      "id": "paro-mujeres",
+      "claim": "La tasa de paro de las mujeres es superior a la de los hombres.",
+      "intent": "unemployment",
+      "source": "eval-tuning"
+    },
+    {
+      "id": "ocupados",
+      "claim": "En España hay más de 22,5 millones de personas ocupadas.",
+      "intent": "unemployment",
+      "source": "eval-tuning"
+    },
+    {
+      "id": "poblacion-50m",
+      "claim": "España ya supera los 50 millones de habitantes.",
+      "intent": "population",
+      "source": "eval-tuning"
+    },
+    {
+      "id": "poblacion-crece-3",
+      "claim": "La población de España ha crecido más de un 3% en el último año.",
+      "intent": "population",
+      "source": "eval-tuning"
+    },
+    {
+      "id": "nacimientos-no-dejan-de-caer",
+      "claim": "Los nacimientos en España no dejan de caer año tras año.",
+      "intent": "births",
+      "source": "eval-tuning"
+    },
+    {
+      "id": "nacimientos-decada",
+      "claim": "En 2025 nacieron en España más de un 20% menos de niños que en 2015.",
+      "intent": "births",
+      "source": "eval-tuning"
+    },
+    {
+      "id": "ipc-interanual",
+      "claim": "La inflación interanual en España supera el 4%.",
+      "intent": "cpi",
+      "source": "eval-tuning"
+    },
+    {
+      "id": "ipc-desde-2020",
+      "claim": "Los precios solo han subido un 5% desde enero de 2020.",
+      "intent": "cpi",
+      "source": "eval-tuning"
+    },
+    {
+      "id": "delincuencia-policia",
+      "claim": "La delincuencia en España ha subido un 20% en el último año.",
+      "intent": "crime",
+      "source": "eval-tuning"
+    },
+    {
+      "id": "condenados-2025",
+      "claim": "En 2025 fueron condenadas más de 300.000 personas en España.",
+      "intent": "crime",
+      "source": "eval-tuning"
+    },
+    {
+      "id": "nacimientos-andalucia-cataluna",
+      "claim": "En 2025 nacieron en Andalucía más niños que en Cataluña.",
+      "intent": "births",
+      "source": "eval-tuning"
+    },
+    {
+      "id": "coste-laboral",
+      "claim": "El coste laboral medio por trabajador y mes superó los 3.400 euros en el último trimestre publicado.",
+      "intent": "wages",
+      "source": "eval-holdout"
+    },
+    {
+      "id": "vivienda-interanual",
+      "claim": "En el segundo trimestre de 2026 el precio de la vivienda subió más de un 12% respecto al año anterior.",
+      "intent": "housing",
+      "source": "eval-holdout"
+    },
+    {
+      "id": "pib-interanual",
+      "claim": "El PIB de España creció más de un 2% interanual en el tercer trimestre de 2026.",
+      "intent": "gdp",
+      "source": "eval-holdout"
+    },
+    {
+      "id": "turistas-2025",
+      "claim": "En 2025 España recibió más de 95 millones de turistas internacionales.",
+      "intent": "tourism",
+      "source": "eval-holdout"
+    },
+    {
+      "id": "esperanza-vida",
+      "claim": "La esperanza de vida al nacer en España superó los 85 años en 2025.",
+      "intent": "deaths",
+      "source": "eval-holdout"
+    },
+    {
+      "id": "poblacion-andalucia",
+      "claim": "La población de Andalucía supera los 9 millones de habitantes.",
+      "intent": "regional",
+      "source": "eval-holdout"
+    },
+    {
+      "id": "paro-2019",
+      "claim": "En el segundo trimestre de 2019 la tasa de paro en España superaba el 14%.",
+      "intent": "unemployment",
+      "source": "eval-holdout"
+    },
+    {
+      "id": "ipc-marzo",
+      "claim": "La inflación interanual de marzo de 2026 fue del 3,4%.",
+      "intent": "cpi",
+      "source": "eval-holdout"
+    },
+    {
+      "id": "delitos-condenas",
+      "claim": "Según el INE, los delitos en España aumentaron un 1,2% en 2025 respecto a 2024.",
+      "intent": "crime",
+      "source": "eval-holdout"
+    },
+    {
+      "id": "ano-mas-calido",
+      "claim": "2025 fue el año más caluroso jamás registrado en España.",
+      "intent": "unsettleable",
+      "source": "eval-holdout"
+    },
+    {
+      "id": "muertes-superan-nacimientos",
+      "claim": "En 2025 murieron en España más personas de las que nacieron.",
+      "intent": "births",
+      "source": "eval-holdout"
+    },
+    {
+      "id": "criminalidad-madrid",
+      "claim": "La criminalidad ha subido un 20 % en Madrid.",
+      "intent": "crime",
+      "source": "eval-holdout"
+    },
+    {
+      "id": "paro-madrid-cataluna",
+      "claim": "El paro en la Comunidad de Madrid es más bajo que en Cataluña.",
+      "intent": "regional",
+      "source": "eval-holdout"
+    },
+    {
+      "id": "multi-nacimientos-defunciones-poblacion",
+      "claim": "En 2025 hubo menos nacimientos que defunciones y, aun así, la población de España siguió creciendo.",
+      "intent": "multi-operation",
+      "source": "new"
+    },
+    {
+      "id": "multi-paro-inflacion",
+      "claim": "En el último año la tasa de paro ha bajado mientras la inflación se ha mantenido por encima del 2%.",
+      "intent": "multi-operation",
+      "source": "new"
+    },
+    {
+      "id": "multi-pib-empleo",
+      "claim": "En 2025 el PIB creció más que el número de ocupados.",
+      "intent": "multi-operation",
+      "source": "new"
+    },
+    {
+      "id": "multi-turistas-gasto",
+      "claim": "En 2025 los turistas internacionales gastaron más de 120.000 millones de euros, un 10% más que en 2024.",
+      "intent": "multi-operation",
+      "source": "new"
+    },
+    {
+      "id": "regional-paro-tres-ccaa",
+      "claim": "La tasa de paro de Extremadura, Andalucía y Canarias supera el 15%.",
+      "intent": "regional",
+      "source": "new"
+    },
+    {
+      "id": "regional-poblacion-cuatro-ccaa",
+      "claim": "Andalucía, Cataluña, la Comunidad de Madrid y la Comunitat Valenciana suman más de la mitad de la población de España.",
+      "intent": "regional-sum",
+      "source": "new"
+    },
+    {
+      "id": "regional-ipc-navarra-euskadi",
+      "claim": "La inflación interanual de Navarra es mayor que la del País Vasco.",
+      "intent": "regional",
+      "source": "new"
+    },
+    {
+      "id": "regional-nacimientos-madrid",
+      "claim": "En 2025 nacieron más niños en la Comunidad de Madrid que en Andalucía y Cataluña juntas.",
+      "intent": "regional-sum",
+      "source": "new"
+    },
+    {
+      "id": "mensual-ipc-bajo-3",
+      "claim": "La inflación interanual ha estado por debajo del 3% todos los meses desde enero de 2024.",
+      "intent": "monthly-long",
+      "source": "new"
+    },
+    {
+      "id": "mensual-nacimientos-30000",
+      "claim": "Los nacimientos mensuales en España llevan más de dos años por debajo de 30.000.",
+      "intent": "monthly-long",
+      "source": "new"
+    },
+    {
+      "id": "mensual-ipc-sube-cada-mes",
+      "claim": "El índice general de precios subió todos los meses de 2025.",
+      "intent": "monthly-long",
+      "source": "new"
+    },
+    {
+      "id": "epa-jovenes-mujeres",
+      "claim": "La tasa de paro de las mujeres de 16 a 24 años supera a la de los hombres de la misma edad.",
+      "intent": "quarterly-sex-age",
+      "source": "new"
+    },
+    {
+      "id": "epa-brecha-desde-2019",
+      "claim": "La diferencia entre la tasa de paro de las mujeres y la de los hombres se ha reducido desde 2019.",
+      "intent": "quarterly-sex-chained",
+      "source": "new"
+    },
+    {
+      "id": "pct-parados-activos",
+      "claim": "En España hay más de 2,5 millones de parados, más del 11% de la población activa.",
+      "intent": "percent-vs-count",
+      "source": "new"
+    },
+    {
+      "id": "pct-extranjeros",
+      "claim": "Los extranjeros ya son más del 14% de la población residente en España.",
+      "intent": "percent-vs-count",
+      "source": "new"
+    },
+    {
+      "id": "calc-poblacion-500mil",
+      "claim": "La población de España creció en más de 500.000 personas entre 2024 y 2025.",
+      "intent": "calculation-2-inputs",
+      "source": "new"
+    },
+    {
+      "id": "calc-brecha-encadenada",
+      "claim": "La brecha entre la tasa de paro femenina y la masculina es hoy un 20% menor que hace cinco años.",
+      "intent": "calculation-chained",
+      "source": "new"
+    },
+    {
+      "id": "calc-ocupados-2019",
+      "claim": "El número de ocupados ha aumentado más de un 10% respecto a 2019.",
+      "intent": "calculation-2-inputs",
+      "source": "new"
+    },
+    {
+      "id": "nodata-robos-barcelona",
+      "claim": "Los robos con violencia han aumentado un 15% en Barcelona este año.",
+      "intent": "unsettleable-crime",
+      "source": "new"
+    },
+    {
+      "id": "nodata-medicos-sueldo",
+      "claim": "Los médicos cobran de media más de 4.000 euros al mes en España.",
+      "intent": "unsettleable-profession",
+      "source": "new"
+    },
+    {
+      "id": "nodata-sanidad-satisfaccion",
+      "claim": "Los españoles están cada vez más satisfechos con la sanidad pública.",
+      "intent": "unsettleable-opinion",
+      "source": "new"
+    },
+    {
+      "id": "vago-paro-ultimos-anos",
+      "claim": "En los últimos años el paro ha bajado mucho.",
+      "intent": "vague-period",
+      "source": "new"
+    },
+    {
+      "id": "vago-vivienda-no-para",
+      "claim": "Los precios de la vivienda no paran de subir desde hace tiempo.",
+      "intent": "vague-period",
+      "source": "new"
+    },
+    {
+      "id": "muchas-paro-ocho-trimestres",
+      "claim": "La tasa de paro ha bajado en cada uno de los últimos ocho trimestres.",
+      "intent": "many-observations",
+      "source": "new"
+    },
+    {
+      "id": "muchas-nacimientos-desde-2015",
+      "claim": "Desde 2015 cada año han nacido menos niños que el año anterior.",
+      "intent": "many-observations",
+      "source": "new"
+    },
+    {
+      "id": "corta-paro-sube",
+      "claim": "El paro sube.",
+      "intent": "very-short",
+      "source": "new"
+    },
+    {
+      "id": "larga-compuesta",
+      "claim": "En 2025 España superó los 49 millones de habitantes, el paro bajó del 11%, la inflación media anual fue inferior al 3% y nacieron menos de 320.000 niños, el menor número de la serie histórica.",
+      "intent": "long-compound",
+      "source": "new"
+    }
+  ]
+}

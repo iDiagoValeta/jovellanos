@@ -1,0 +1,40 @@
+{
+  "Id": 452434,
+  "COD": "EPA452434",
+  "Operacion": {
+    "Id": 293,
+    "Cod_IOE": "30308",
+    "Nombre": "Encuesta de Población Activa (EPA)",
+    "Descripcion": "La Encuesta de Población Activa (EPA) ofrece datos trimestrales y anuales sobre el mercado laboral en España.\nPrincipales características medidas por la encuesta:\nEmpleo según variables demográficas (sexo, edad, nacionalidad, estado civil, nivel educativo), situación profesional, subempleo, horas de trabajo, tipo de jornada, tipo de contrato, pluriempleo, etc.\nParo según variables demográficas, características del empleo anterior, métodos de búsqueda, duración de la búsqueda, etc.\nDe todas estas variables se ofrece información trimestral y en forma de media anual.\nAdemás de lo mencionado con anterioridad, anualmente se publica información sobre las llamadas &lsquo;variables de submuestra&rsquo;: sector de estudios, condiciones de trabajo específicas (turnos, trabajo en fines de semana, personas que trabajan en el establecimiento, responsabilidades de supervisión, etc) y las características del último empleo de las personas no ocupadas con experiencia profesional.\nA partir de 2009, se incorpora a la encuesta como variable adicional de submuestra el decil de salarios del empleo principal, procedente de la vinculación de la muestra seleccionada con las fuentes administrativas de la seguridad social y administración fiscal (AEAT, Hacienda Foral de Navarra a través del Instituto de Estadística de Navarra).\nSe proporciona además información complementaria adicional de diversa índole, en particular, cabe destacar los distintos módulos anuales añadidos a la encuesta desde 1999.",
+    "Codigo": "EPA",
+    "Url": "/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736176918&idp=1254735976595"
+  },
+  "Nombre": "Tasa de paro de la población. Ambos sexos. Total Nacional. Total. ",
+  "Decimales": 2,
+  "Periodicidad": { "Id": 3, "Nombre": "Trimestral", "Codigo": "Q" },
+  "Publicacion": {
+    "Id": 330,
+    "Nombre": "Encuesta de Población Activa",
+    "Periodicidad": { "Id": 3, "Nombre": "Trimestral", "Codigo": "Q" },
+    "Operacion": [
+      {
+        "Id": 293,
+        "Cod_IOE": "30308",
+        "Nombre": "Encuesta de Población Activa (EPA)",
+        "Descripcion": "La Encuesta de Población Activa (EPA) ofrece datos trimestrales y anuales sobre el mercado laboral en España.\nPrincipales características medidas por la encuesta:\nEmpleo según variables demográficas (sexo, edad, nacionalidad, estado civil, nivel educativo), situación profesional, subempleo, horas de trabajo, tipo de jornada, tipo de contrato, pluriempleo, etc.\nParo según variables demográficas, características del empleo anterior, métodos de búsqueda, duración de la búsqueda, etc.\nDe todas estas variables se ofrece información trimestral y en forma de media anual.\nAdemás de lo mencionado con anterioridad, anualmente se publica información sobre las llamadas &lsquo;variables de submuestra&rsquo;: sector de estudios, condiciones de trabajo específicas (turnos, trabajo en fines de semana, personas que trabajan en el establecimiento, responsabilidades de supervisión, etc) y las características del último empleo de las personas no ocupadas con experiencia profesional.\nA partir de 2009, se incorpora a la encuesta como variable adicional de submuestra el decil de salarios del empleo principal, procedente de la vinculación de la muestra seleccionada con las fuentes administrativas de la seguridad social y administración fiscal (AEAT, Hacienda Foral de Navarra a través del Instituto de Estadística de Navarra).\nSe proporciona además información complementaria adicional de diversa índole, en particular, cabe destacar los distintos módulos anuales añadidos a la encuesta desde 1999.",
+        "Codigo": "EPA",
+        "Url": "/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736176918&idp=1254735976595"
+      }
+    ],
+    "PubFechaAct": {
+      "Id": 12707,
+      "Nombre": "Encuesta de Población Activa. Trimestre 3/2026",
+      "Fecha": 1793088000000,
+      "FK_Periodo": 21,
+      "Anyo": 2026
+    }
+  },
+  "Clasificacion": { "Id": 88, "Nombre": "Base 2021 (EPA)", "Fecha": 1609455600000 },
+  "Escala": { "Id": 1, "Nombre": " ", "Factor": "1E0", "Codigo": null, "Abrev": null },
+  "Unidad": { "Id": 135, "Nombre": "Tasas", "Codigo": null, "Abrev": null }
+}

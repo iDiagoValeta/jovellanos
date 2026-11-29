@@ -1,0 +1,52 @@
+{
+  "total_operations_queried": 1,
+  "results_by_operation": [
+    {
+      "operation_id": "293",
+      "queries": ["tasas de paro sexo edad"],
+      "total_tables": 1093,
+      "matches": 19,
+      "filter_mode": "union_of_phrases",
+      "truncated": true,
+      "tables": [
+        {
+          "Id": 14506,
+          "Nombre": "Tasas de paro por distintos grupos de edad, sexo y comunidad autónoma",
+          "Codigo": "NAC-CCAA",
+          "FK_Periodicidad": 3,
+          "FK_Publicacion": 330,
+          "FK_Periodo_ini": 19,
+          "Anyo_Periodo_ini": "2002",
+          "FechaRef_fin": "null",
+          "Ultima_Modificacion": "Tue Oct 27 09:00:00 CET 2026",
+          "matched_terms": ["tasas de paro sexo edad"]
+        },
+        {
+          "Id": 67550,
+          "Nombre": "Tasa de paro de las personas entre 16 y 74 años por sexo y grupo de edad",
+          "Codigo": "NAC",
+          "FK_Periodicidad": 12,
+          "FK_Publicacion": 341,
+          "FK_Periodo_ini": 28,
+          "Anyo_Periodo_ini": "2021",
+          "FechaRef_fin": "null",
+          "Ultima_Modificacion": "Wed Feb 25 11:00:00 CET 2026",
+          "matched_terms": ["tasas de paro sexo edad"]
+        },
+        {
+          "Id": 67574,
+          "Nombre": "Tasa de paro de las personas entre 16 y 74 años por sexo y grupo de edad",
+          "Codigo": "NAC",
+          "FK_Periodicidad": 3,
+          "FK_Publicacion": 330,
+          "FK_Periodo_ini": 19,
+          "Anyo_Periodo_ini": "2021",
+          "FechaRef_fin": "null",
+          "Ultima_Modificacion": "Tue Oct 27 09:00:00 CET 2026",
+          "matched_terms": ["tasas de paro sexo edad"]
+        }
+      ]
+    }
+  ],
+  "next_step": "Step 3: Call ine_select_multiple_table_groups with the selected table ID to identify variables/groups to filter by."
+}

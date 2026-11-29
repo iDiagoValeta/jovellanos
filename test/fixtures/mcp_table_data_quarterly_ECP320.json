@@ -1,0 +1,90 @@
+{
+  "total_requests_processed": 1,
+  "response_reminder": "ALWAYS include the source of each data item in your response: operation (name and ID), table (name, ID, and URL), and applied filters. If you use multiple tables, indicate it for each data item.",
+  "results": [
+    {
+      "table_id": "59583",
+      "source": {
+        "operation": {
+          "id": "450",
+          "name": "Estadística Continua de Población"
+        },
+        "table": {
+          "id": "59583",
+          "name": "Población residente por fecha, sexo y edad",
+          "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=59583"
+        },
+        "applied_filters": ["356:15668", "18:451"],
+        "period": "latest 3 period(s) (nult=3)"
+      },
+      "applied_filters": ["356:15668", "18:451"],
+      "applied_period": "latest 3 period(s) (nult=3)",
+      "total_observations": 1,
+      "results": [
+        {
+          "COD": "ECP320",
+          "Nombre": "Total Nacional. Todas las edades. Total. Población. Número. ",
+          "Unidad": {
+            "Nombre": "Personas",
+            "Codigo": null,
+            "Abrev": null
+          },
+          "Escala": {
+            "Nombre": " ",
+            "Factor": "1E0",
+            "Codigo": null
+          },
+          "Notas": [
+            {
+              "texto": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736177095&menu=ultiDatos&idp=1254735572981#~# https://www.ine.es/consul/serie.do?s=ECP320&nult=100&TB_iframe=true&position=center&width=700&height=500&L=0&nocab=1",
+              "Fk_TipoNota": 6,
+              "Nombre_TipoNota": "URLFMI",
+              "textoTipo": null
+            }
+          ],
+          "Data": [
+            {
+              "Fecha": "2026-10-01T00:00:00.000+02:00",
+              "TipoDato": {
+                "Nombre": "Provisional",
+                "Codigo": "P"
+              },
+              "Periodo": {
+                "Codigo": "IV",
+                "Nombre": "1 de octubre de"
+              },
+              "Anyo": 2026,
+              "Valor": 49935642.0
+            },
+            {
+              "Fecha": "2026-07-01T00:00:00.000+02:00",
+              "TipoDato": {
+                "Nombre": "Provisional",
+                "Codigo": "P"
+              },
+              "Periodo": {
+                "Codigo": "III",
+                "Nombre": "1 de julio de"
+              },
+              "Anyo": 2026,
+              "Valor": 49805419.0
+            },
+            {
+              "Fecha": "2026-04-01T00:00:00.000+02:00",
+              "TipoDato": {
+                "Nombre": "Provisional",
+                "Codigo": "P"
+              },
+              "Periodo": {
+                "Codigo": "II",
+                "Nombre": "1 de abril de"
+              },
+              "Anyo": 2026,
+              "Valor": 49698699.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

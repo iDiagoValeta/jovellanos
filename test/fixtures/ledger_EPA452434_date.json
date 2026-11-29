@@ -1,0 +1,27 @@
+{
+  "COD": "EPA452434",
+  "Nombre": "Tasa de paro de la población. Ambos sexos. Total Nacional. Total. ",
+  "Unidad": { "Id": 135, "Nombre": "Tasas", "Codigo": null, "Abrev": null },
+  "Escala": { "Id": 1, "Nombre": " ", "Factor": "1E0", "Codigo": null, "Abrev": null },
+  "Data": [
+    {
+      "Fecha": 1782856800000,
+      "TipoDato": { "Id": 1, "Nombre": "Definitivo", "Codigo": "D" },
+      "Periodo": {
+        "Id": 21,
+        "Valor": 3,
+        "FK_Periodicidad": 3,
+        "Dia_inicio": "1",
+        "Mes_inicio": "7",
+        "Codigo": "III",
+        "Nombre": "T3",
+        "Nombre_largo": "Trimestre 3/"
+      },
+      "Anyo": 2026,
+      "NombrePeriodo": "2026T3",
+      "CodigoPeriodo": "2026III",
+      "Valor": 10.18,
+      "Secreto": false
+    }
+  ]
+}

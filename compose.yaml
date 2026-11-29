@@ -1,0 +1,40 @@
+# Run on your own machine: `cp .env.example .env`, fill it in, then `docker compose up --build`.
+# Open http://localhost:8787 (or the JOVELLANOS_PORT you set). See docs/running.md.
+services:
+  jovellanos:
+    build: .
+    image: jovellanos:local
+    env_file:
+      - path: .env
+        required: false
+    # Container paths and port are fixed here: .env is written for `pnpm start` too, and its relative
+    # DATABASE_PATH (./data/...) is not writable inside the read-only image.
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8787"
+      DATABASE_PATH: /data/jovellanos.db
+      # auto: sandboxed with Landlock where the kernel has it (Linux hosts), without it elsewhere
+      # (Docker Desktop). Set INE_MCP_SANDBOX=required in .env to refuse to run unsandboxed.
+      INE_MCP_COMMAND: /opt/uv/bin/ine-mcp-sandbox --mode=${INE_MCP_SANDBOX:-auto} /opt/uv/bin/ine-mcp
+    ports:
+      # Loopback only: the app has no login, so it must not be reachable from the network.
+      - "127.0.0.1:${JOVELLANOS_PORT:-8787}:8787"
+    extra_hosts:
+      # A model server on this machine (Ollama, LM Studio) is http://host.docker.internal:<port>.
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - jovellanos-data:/data
+    stop_grace_period: 15s
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 1g
+    cpus: 1.5
+    pids_limit: 256
+
+volumes:
+  jovellanos-data:

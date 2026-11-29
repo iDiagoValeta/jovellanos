@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "jovellanos",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "pnpm build && pnpm start"],
+      "port": 8787
+    },
+    {
+      "name": "web-mock",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "web", "dev"],
+      "env": { "VITE_MOCK": "1" },
+      "port": 5173
+    }
+  ]
+}

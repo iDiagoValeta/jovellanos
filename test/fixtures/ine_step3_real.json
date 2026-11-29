@@ -1,0 +1,22 @@
+{
+  "total_requests": 1,
+  "results_by_table": [
+    {
+      "table_id": "65219",
+      "query_filter": null,
+      "total_variables": 2,
+      "truncated": false,
+      "selected_variables": [
+        {
+          "Id": 132609,
+          "Nombre": "Sexo"
+        },
+        {
+          "Id": 132610,
+          "Nombre": "Edad"
+        }
+      ]
+    }
+  ],
+  "next_step": "Step 4: Call ine_select_multiple_values (SINGLE call, all groups) using the 'Id' of each variable as 'group_id'."
+}

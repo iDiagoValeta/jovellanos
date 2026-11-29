@@ -1,0 +1,69 @@
+{
+  "total_requests_processed": 1,
+  "response_reminder": "ALWAYS include the source of each data item in your response: operation (name and ID), table (name, ID, and URL), and applied filters. If you use multiple tables, indicate it for each data item.",
+  "results": [
+    {
+      "table_id": "65334",
+      "source": {
+        "operation": {
+          "id": "293",
+          "name": "Encuesta de Población Activa (EPA)"
+        },
+        "table": {
+          "id": "65334",
+          "name": "Tasas de paro por distintos grupos de edad, sexo y comunidad autónoma",
+          "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=65334"
+        },
+        "applied_filters": ["18:454", "349:16473", "356:15668"],
+        "period": "latest 2 period(s) (nult=2)"
+      },
+      "applied_filters": ["18:454", "349:16473", "356:15668"],
+      "applied_period": "latest 2 period(s) (nult=2)",
+      "total_observations": 1,
+      "results": [
+        {
+          "COD": "EPA452434",
+          "Nombre": "Tasa de paro de la población. Ambos sexos. Total Nacional. Total. ",
+          "Unidad": {
+            "Nombre": "Tasas",
+            "Codigo": null,
+            "Abrev": null
+          },
+          "Escala": {
+            "Nombre": " ",
+            "Factor": "1E0",
+            "Codigo": null
+          },
+          "Data": [
+            {
+              "Fecha": "2026-07-01T00:00:00.000+02:00",
+              "TipoDato": {
+                "Nombre": "Definitivo",
+                "Codigo": "D"
+              },
+              "Periodo": {
+                "Codigo": "III",
+                "Nombre": "T3"
+              },
+              "Anyo": 2026,
+              "Valor": 10.18
+            },
+            {
+              "Fecha": "2026-04-01T00:00:00.000+02:00",
+              "TipoDato": {
+                "Nombre": "Definitivo",
+                "Codigo": "D"
+              },
+              "Periodo": {
+                "Codigo": "II",
+                "Nombre": "T2"
+              },
+              "Anyo": 2026,
+              "Valor": 9.87
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

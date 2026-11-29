@@ -1,0 +1,51 @@
+{
+  "total_requests_processed": 2,
+  "results": [
+    {
+      "table_id": "65219",
+      "group_id": "132609",
+      "queries": null,
+      "total_values": 3,
+      "filter_mode": "no_filter",
+      "truncated": false,
+      "selected_values": [
+        {
+          "Id": 454,
+          "FK_Variable": 18,
+          "Nombre": "Ambos sexos",
+          "FK_JerarquiaPadres": [451]
+        },
+        {
+          "Id": 452,
+          "FK_Variable": 18,
+          "Nombre": "Hombres",
+          "Codigo": "1"
+        },
+        {
+          "Id": 453,
+          "FK_Variable": 18,
+          "Nombre": "Mujeres",
+          "Codigo": "6"
+        }
+      ]
+    },
+    {
+      "table_id": "65219",
+      "group_id": "132610",
+      "queries": ["total"],
+      "total_values": 13,
+      "filter_mode": "union_of_phrases",
+      "truncated": false,
+      "selected_values": [
+        {
+          "Id": 10559,
+          "FK_Variable": 357,
+          "Nombre": "Total",
+          "Codigo": "Y-GE16",
+          "matched_terms": ["total"]
+        }
+      ]
+    }
+  ],
+  "next_step": "Step 5: Call ine_select_multiple_table_data with 'tv' filters in 'FK_Variable:Id' format taken from returned values. If user specifies no period, latest data (nult=1) will be used."
+}

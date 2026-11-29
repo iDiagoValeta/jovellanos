@@ -1,0 +1,67 @@
+{
+  "total_requests_processed": 3,
+  "results": [
+    {
+      "table_id": "65334",
+      "group_id": "133219",
+      "queries": null,
+      "total_values": 3,
+      "filter_mode": "no_filter",
+      "truncated": false,
+      "selected_values": [
+        {
+          "Id": 454,
+          "FK_Variable": 18,
+          "Nombre": "Ambos sexos",
+          "FK_JerarquiaPadres": [451]
+        },
+        {
+          "Id": 452,
+          "FK_Variable": 18,
+          "Nombre": "Hombres",
+          "Codigo": "1"
+        },
+        {
+          "Id": 453,
+          "FK_Variable": 18,
+          "Nombre": "Mujeres",
+          "Codigo": "6"
+        }
+      ]
+    },
+    {
+      "table_id": "65334",
+      "group_id": "133220",
+      "queries": ["total nacional"],
+      "total_values": 20,
+      "filter_mode": "union_of_phrases",
+      "truncated": false,
+      "selected_values": [
+        {
+          "Id": 16473,
+          "FK_Variable": 349,
+          "Nombre": "Total Nacional",
+          "Codigo": "00",
+          "matched_terms": ["total nacional"]
+        }
+      ]
+    },
+    {
+      "table_id": "65334",
+      "group_id": "133221",
+      "queries": ["total"],
+      "total_values": 7,
+      "filter_mode": "union_of_phrases",
+      "truncated": false,
+      "selected_values": [
+        {
+          "Id": 15668,
+          "FK_Variable": 356,
+          "Nombre": "Total",
+          "matched_terms": ["total"]
+        }
+      ]
+    }
+  ],
+  "next_step": "Step 5: Call ine_select_multiple_table_data with 'tv' filters in 'FK_Variable:Id' format taken from returned values. If user specifies no period, latest data (nult=1) will be used."
+}

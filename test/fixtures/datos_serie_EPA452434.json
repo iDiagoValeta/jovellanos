@@ -1,0 +1,16 @@
+{
+  "COD": "EPA452434",
+  "Nombre": "Tasa de paro de la población. Ambos sexos. Total Nacional. Total. ",
+  "FK_Unidad": 135,
+  "FK_Escala": 1,
+  "Data": [
+    {
+      "Fecha": 1782856800000,
+      "FK_TipoDato": 1,
+      "FK_Periodo": 21,
+      "Anyo": 2026,
+      "Valor": 10.18,
+      "Secreto": false
+    }
+  ]
+}

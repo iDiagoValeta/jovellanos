@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Everything is served from this site: no third-party request of any kind. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#15120f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f1ece3" media="(prefers-color-scheme: light)" />
+    <title>Jovellanos</title>
+    <meta
+      name="description"
+      content="Un asistente que comprueba afirmaciones sobre España con los datos oficiales del INE y cita cada cifra. Se ejecuta en tu ordenador. Libre y de código abierto (MIT)."
+    />
+    <link rel="canonical" href="https://idiagovaleta.github.io/jovellanos/" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <!--
+      Applies the theme chosen in this tab before the first paint, then wires the screens (current
+      link, focus, arrow keys), the phone menu, the theme toggle, the copy buttons and the engraving's
+      pause and pointer depth.
+    -->
+    <script src="site.js"></script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Jovellanos" />
+    <meta property="og:title" content="Jovellanos: comprueba afirmaciones sobre España con datos del INE" />
+    <meta
+      property="og:description"
+      content="Cada cifra, cotejada con la API del INE antes de mostrarse. En tu ordenador, libre y de código abierto."
+    />
+    <meta property="og:url" content="https://idiagovaleta.github.io/jovellanos/" />
+    <meta property="og:image" content="https://idiagovaleta.github.io/jovellanos/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Jovellanos: «Comprueba afirmaciones con los datos del INE. En tu ordenador.», junto a un grabado de una mano que sostiene una balanza."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jovellanos: comprueba afirmaciones sobre España con datos del INE" />
+    <meta
+      name="twitter:description"
+      content="Cada cifra, cotejada con la API del INE antes de mostrarse. En tu ordenador, libre y de código abierto."
+    />
+    <meta name="twitter:image" content="https://idiagovaleta.github.io/jovellanos/og.jpg" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <svg class="defs" aria-hidden="true" focusable="false"><defs><path id="rays-p" d="M1388 1050L1569 1050M1383 1067L2031 1101M1392 1086L1693 1118M1405 1106L1984 1198M1339 1112L1983 1248M1346 1129L1482 1166M1401 1164L1502 1197M1349 1165L1445 1202M1320 1170L1683 1332M1374 1215L1819 1442M1353 1225L1445 1278M1335 1235L1571 1389M1298 1230L1756 1563M1280 1236L1664 1547M1274 1252L1350 1320M1296 1296L1610 1610M1290 1317L1629 1693M1275 1327L1556 1675M1222 1287L1339 1448M1214 1303L1425 1628M1210 1328L1301 1485M1210 1365L1295 1532M1196 1379L1327 1671M1160 1336L1254 1581M1154 1369L1227 1595M1131 1353L1267 1859M1120 1381L1163 1582M1104 1393L1157 1728M1084 1370L1118 1699M1066 1359L1072 1470M1050 1387L1050 1687M1033 1376L1024 1555M1016 1374L1004 1484M995 1397L973 1539M988 1343L877 1863M962 1377L870 1724M937 1397L888 1549M932 1357L851 1568M911 1361L748 1729M910 1325L846 1450M880 1344L830 1431M880 1312L622 1710M844 1334L699 1533M849 1298L666 1524M842 1281L723 1413M797 1303L674 1426M799 1276L720 1347M770 1277L454 1533M786 1242L678 1320M751 1244L603 1340M784 1204L559 1333M736 1210L548 1306M785 1168L565 1266M771 1157L163 1391M753 1146L438 1249M724 1137L171 1285M710 1122L87 1255M743 1099L593 1122M722 1084L497 1108M698 1068L409 1084M684 1050L209 1050M720 1033L135 1002M731 1016L395 981M693 994L434 952M740 984L301 891M700 956L168 814M760 956L609 907M754 936L656 899M775 928L420 769M733 889L595 818M761 883L609 795M794 884L502 694M774 849L298 504M768 822L644 721M794 819L706 740M798 798L659 659M839 816L564 510M862 818L530 408M863 792L762 654M865 766L719 540M883 760L583 240M902 760L609 185M930 780L792 472M927 731L881 609M945 728L801 285M963 725L936 623M975 696L919 432M999 729L919 223M1013 701L1000 573M1031 689L1021 496M1050 752L1050 603M1065 755L1090 293M1087 701L1122 369M1096 763L1132 533M1124 703L1176 455M1129 756L1168 611M1144 762L1251 433M1171 736L1237 562M1189 737L1238 628M1213 731L1265 627M1235 730L1297 623M1219 789L1280 696M1253 771L1399 569M1267 782L1331 703M1247 831L1314 757M1262 838L1460 640M1269 853L1751 419M1295 852L1394 771M1298 870L1454 757M1325 872L1570 712M1369 866L1736 654M1351 897L1466 838M1336 923L1780 725M1377 925L1641 823M1332 958L1747 824M1388 960L1490 932M1343 988L1528 948M1354 1002L1517 976M1389 1014L1707 981M1408 1031L1717 1015" /></defs></svg>
+
+    <!--
+      SCREENS. The page is a set of one-screen sections; only one shows at a time. The header links
+      are plain fragment links, so CSS (:target) does the switching with or without JavaScript, and
+      back, forward and deep links (/#instalar) are the browser's own. With no fragment, or one that
+      names no screen, the first screen shows. site.js only adds aria-current, focus, the arrow keys
+      and the phone menu. The tab always reads "Jovellanos".
+    -->
+    <header class="top">
+      <a class="wordmark" href="#inicio" aria-label="Jovellanos, inicio"><span class="dia" aria-hidden="true"></span>Jovellanos</a>
+      <nav class="nav" aria-label="Pantallas">
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-list" hidden>
+          <span class="visually-hidden">Menú. Pantalla actual:</span>
+          <span class="menu-now">Inicio</span>
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+        </button>
+        <ul class="nav-list" id="nav-list">
+          <li class="nav-home"><a href="#inicio">Inicio</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#conversacion">Conversa</a></li>
+          <li><a href="#instalar">Instálalo</a></li>
+          <li><a href="#modelo">Tu modelo</a></li>
+          <li><a href="#limites">Límites</a></li>
+          <li><a href="#creditos">Créditos</a></li>
+          <li class="nav-gh"><a href="https://github.com/iDiagoValeta/jovellanos">GitHub<span class="ext" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </nav>
+      <button type="button" class="theme-toggle" hidden>
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" /></svg>
+        <span class="visually-hidden">Cambiar de tema</span>
+      </button>
+    </header>
+
+    <main id="main">
+      <!-- 01. Home. -->
+      <section class="screen s-home" id="inicio" aria-labelledby="inicio-t">
+        <div class="body">
+          <div class="hero-text">
+            <h1 id="inicio-t" tabindex="-1">
+              <span class="light">Comprueba afirmaciones con los datos del INE.</span>
+              <strong>En tu ordenador.</strong>
+            </h1>
+            <p class="lede">
+              Escribe una frase sobre España. Un agente la investiga en el INE y un fedatario sin IA vuelve a
+              pedir cada cifra a su API antes de enseñártela.
+            </p>
+            <div class="ctas">
+              <a class="btn" href="https://github.com/iDiagoValeta/jovellanos">Ver en GitHub</a>
+              <a class="btn soft" href="#instalar">Cómo instalarlo</a>
+            </div>
+            <p class="note">El modelo lo eliges tú; por defecto, DeepSeek, fuera de la UE.</p>
+          </div>
+          <!--
+            Justice's arm holding the scales (Jacob Matham after Hendrick Goltzius, 1597, Rijksmuseum,
+            CC0), drawn in the theme's ink through masks, one per moving part, with fine rays behind
+            it that the figure's silhouette hides. Same figure as the app's home page. Decorative.
+          -->
+          <div class="art art-whole" aria-hidden="true">
+            <svg class="rays" aria-hidden="true" viewBox="0 0 2100 2100" preserveAspectRatio="xMidYMid meet" focusable="false"><g class="rays-turn"><use href="#rays-p" /></g></svg>
+            <div class="rig">
+              <span class="ly ly-arm"></span>
+              <div class="beam-g">
+                <span class="ly ly-beam ly-paper"></span>
+                <span class="ly ly-beam"></span>
+                <div class="pan-g pan-l"><span class="ly ly-pan-l"></span></div>
+                <div class="pan-g pan-r"><span class="ly ly-pan-r ly-paper"></span><span class="ly ly-pan-r"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pager">
+          <span class="count" aria-hidden="true">01 / 07</span>
+          <a class="next" href="#como-funciona">Cómo funciona<span class="arw" aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <!-- 02. How it works. -->
+      <section class="screen s-how" id="como-funciona" aria-labelledby="como-t">
+        <div class="body">
+          <div class="col how-text">
+            <h1 class="title" id="como-t" tabindex="-1">Cómo funciona</h1>
+            <ol class="steps">
+              <li>
+                <h2><span class="n">01</span>Escribes una frase</h2>
+                <p>Sobre España y con algo que medir: <em>la tasa de paro supera el 10&nbsp;%.</em></p>
+              </li>
+              <li>
+                <h2><span class="n">02</span>El agente investiga</h2>
+                <p>Recorre el INE con su servidor MCP oficial hasta dar con la serie.</p>
+              </li>
+              <li>
+                <h2><span class="n">03</span>El fedatario coteja</h2>
+                <p>Un programa sin IA vuelve a pedir cada cifra a la API del INE. Si no cuadra, no se da por buena.</p>
+              </li>
+              <li>
+                <h2><span class="n">04</span>Dictamen con fuentes</h2>
+                <p>Justificada, injustificada, matizable o sin datos; cada cifra, con su serie y su periodo.</p>
+              </li>
+            </ol>
+          </div>
+          <!--
+            Each capture exists in both themes; only the one that matches the page's theme shows, and
+            lazy loading means only that one is downloaded, once this screen is open. Phones get a
+            phone capture instead of the desktop one. Every capture opens at full size.
+          -->
+          <div class="col shots">
+            <figure class="shot shot-wide">
+              <div class="frame">
+                <a class="zoom shot-dark" href="img/trace-dark.webp"><img src="img/trace-dark.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Un dictamen de Jovellanos: a la izquierda, el historial de afirmaciones; en el centro, las fuentes citadas con su serie del INE, periodo y valor; a la derecha, el mapa de la investigación, de la Encuesta de Población Activa al veredicto «Justificada»." /></a>
+                <a class="zoom shot-light" href="img/trace-light.webp"><img src="img/trace-light.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Un dictamen de Jovellanos: a la izquierda, el historial de afirmaciones; en el centro, las fuentes citadas con su serie del INE, periodo y valor; a la derecha, el mapa de la investigación, de la Encuesta de Población Activa al veredicto «Justificada»." /></a>
+              </div>
+              <figcaption>El mapa de la investigación: cada cifra es una estación y el veredicto, la última parada.</figcaption>
+            </figure>
+            <figure class="shot shot-phone">
+              <div class="frame">
+                <a class="zoom shot-dark" href="img/phone-answer-dark.webp"><img src="img/phone-answer-dark.webp" width="750" height="1624" loading="lazy" decoding="async" alt="Un dictamen en el móvil: la afirmación «La tasa de paro en España supera el 10 %», el titular con el 10,18 % del tercer trimestre de 2026, el veredicto «Justificada» y el razonamiento con su cita." /></a>
+                <a class="zoom shot-light" href="img/phone-answer-light.webp"><img src="img/phone-answer-light.webp" width="750" height="1624" loading="lazy" decoding="async" alt="Un dictamen en el móvil: la afirmación «La tasa de paro en España supera el 10 %», el titular con el 10,18 % del tercer trimestre de 2026, el veredicto «Justificada» y el razonamiento con su cita." /></a>
+              </div>
+              <figcaption>El dictamen en el móvil: titular, veredicto y cada cifra con su cita.</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="pager">
+          <a class="prev" href="#inicio"><span class="arw" aria-hidden="true">←</span><span class="pname">Inicio</span></a>
+          <span class="count" aria-hidden="true">02 / 07</span>
+          <a class="next" href="#conversacion">Conversa<span class="arw" aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <!-- 03. The conversation after a dictamen. -->
+      <section class="screen s-talk" id="conversacion" aria-labelledby="talk-t">
+        <div class="body">
+          <div class="col">
+            <h1 class="title" id="talk-t" tabindex="-1">Conversa</h1>
+            <p class="intro">
+              Tras un dictamen puedes seguir preguntando. Si hace falta un dato nuevo, lo comprueba; si no,
+              razona con las cifras ya comprobadas y te dice qué permiten afirmar y qué no.
+            </p>
+            <!-- An exchange as the app shows it, with the figures of the verified run in the captures. -->
+            <div class="talk">
+              <p class="bubble"><q>¿Y eso significa que en España se vive mejor que hace unos años?</q></p>
+              <div class="reply">
+                <p class="label">Razonamiento sobre datos ya comprobados</p>
+                <p>
+                  La tasa de paro fue del 10,18&nbsp;% en el tercer trimestre de 2026 <span class="ref">[1]</span>,
+                  frente al 9,87&nbsp;% del anterior <span class="ref">[2]</span>. Eso no basta para decir si se vive
+                  mejor: el paro no recoge salarios, precios ni vivienda, y no hay una cifra única que lo mida.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="art art-scales" aria-hidden="true">
+            <div class="rig">
+              <div class="beam-g">
+                <span class="ly ly-beam"></span>
+                <div class="pan-g pan-l"><span class="ly ly-pan-l"></span></div>
+                <div class="pan-g pan-r"><span class="ly ly-pan-r"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pager">
+          <a class="prev" href="#como-funciona"><span class="arw" aria-hidden="true">←</span><span class="pname">Cómo funciona</span></a>
+          <span class="count" aria-hidden="true">03 / 07</span>
+          <a class="next" href="#instalar">Instálalo<span class="arw" aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <!--
+        04. QUICK START. The commands are the README's Quick start, with "cd jovellanos" on a line of its
+        own so the clone line never wraps on a desktop (its inline comments are prose here); keep them in
+        step with README.md and docs/running.md. The model settings and the offline demo are on the next
+        screen.
+      -->
+      <section class="screen s-install" id="instalar" aria-labelledby="instalar-t">
+        <div class="body">
+          <div class="col head">
+            <h1 class="title" id="instalar-t" tabindex="-1">Instálalo</h1>
+            <p class="intro">Se ejecuta en tu equipo y lo abres en el navegador. Elige un camino.</p>
+          </div>
+          <div class="paths" data-tabs="Formas de instalarlo">
+            <div class="path" data-tab="Docker">
+              <h2>Con Docker</h2>
+              <p class="req">Docker con Compose 2.24 o posterior. La imagen ya trae el servidor MCP del INE.</p>
+              <pre><code>git clone https://github.com/<wbr />iDiagoValeta/jovellanos.git
+cd jovellanos
+cp .env.example .env
+docker compose up --build</code></pre>
+            </div>
+            <div class="path" data-tab="Node">
+              <h2>Con Node</h2>
+              <p class="req">Node 24 o posterior, <span class="mono">pnpm</span> y <span class="mono">uv</span> (arranca el servidor MCP del INE).</p>
+              <pre><code>git clone https://github.com/<wbr />iDiagoValeta/jovellanos.git
+cd jovellanos
+cp .env.example .env
+pnpm install &amp;&amp; pnpm build &amp;&amp; pnpm start</code></pre>
+            </div>
+          </div>
+          <div class="then">
+            <ol class="howto">
+              <li><span class="n">01</span>Antes de arrancar, pon tu modelo en <span class="mono">.env</span>.</li>
+              <li><span class="n">02</span>Abre <span class="mono">http://localhost:8787</span>: solo escucha en tu equipo.</li>
+            </ol>
+            <p class="more">
+              Si algo falla, <span class="mono">pnpm preflight</span> te dice qué falta. Más en
+              <a href="https://github.com/iDiagoValeta/jovellanos/blob/main/docs/running.md">docs/running.md</a>.
+            </p>
+          </div>
+        </div>
+        <div class="pager">
+          <a class="prev" href="#conversacion"><span class="arw" aria-hidden="true">←</span><span class="pname">Conversa</span></a>
+          <span class="count" aria-hidden="true">04 / 07</span>
+          <a class="next" href="#modelo">Tu modelo<span class="arw" aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <!-- 05. The model: the README's settings, one block per choice, and the offline demo. -->
+      <section class="screen s-model" id="modelo" aria-labelledby="modelo-t">
+        <div class="body">
+          <div class="col head">
+            <h1 class="title" id="modelo-t" tabindex="-1">Tu modelo</h1>
+            <p class="intro">
+              Se pone en <span class="mono">.env</span>. De tu equipo solo salen las consultas al INE y, hacia el
+              modelo, la afirmación con lo que el agente lee.
+            </p>
+          </div>
+          <div class="paths three" data-tabs="Modelos">
+            <div class="path" data-tab="DeepSeek">
+              <h2>DeepSeek <span class="faint">por defecto</span></h2>
+              <p class="req">
+                Recomendado: con él se ajustó y evaluó. Unos 0,01&nbsp;USD y medio minuto por verificación (28 de
+                noviembre de 2026) y un tope diario de 5&nbsp;USD por defecto. Sus servidores están fuera de la UE.
+              </p>
+              <pre><code>MODEL_API_KEY=    # tu clave de DeepSeek</code></pre>
+            </div>
+            <div class="path" data-tab="Local">
+              <h2>En tu equipo</h2>
+              <p class="req">
+                Ollama, LM Studio o llama.cpp, sin clave. Pide una GPU: sin ella, los dos modelos probados no
+                terminaron ninguna verificación. El fedatario impide que publiquen una cifra falsa.
+              </p>
+              <pre><code>MODEL_BASE_URL=http://localhost:11434/v1
+MODEL_NAME=&lt;modelo&gt;</code></pre>
+            </div>
+            <div class="path" data-tab="Ninguno">
+              <h2>Ninguno</h2>
+              <p class="req">
+                La demo sin conexión: modelo simulado y datos del INE grabados, siempre la misma respuesta. Con
+                Docker, pon <span class="mono">JOVELLANOS_OFFLINE=1</span> en <span class="mono">.env</span>.
+              </p>
+              <pre><code>JOVELLANOS_OFFLINE=1 pnpm start</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="pager">
+          <a class="prev" href="#instalar"><span class="arw" aria-hidden="true">←</span><span class="pname">Instálalo</span></a>
+          <span class="count" aria-hidden="true">05 / 07</span>
+          <a class="next" href="#limites">Límites<span class="arw" aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <!-- 06. Honest limits. -->
+      <section class="screen s-limits" id="limites" aria-labelledby="limites-t">
+        <div class="body">
+          <div class="col">
+            <h1 class="title" id="limites-t" tabindex="-1">Límites</h1>
+            <dl class="limits">
+              <div>
+                <dt>Solo el INE</dt>
+                <dd>Si el INE no publica el dato, como los delitos que conoce la policía, el veredicto es «sin datos en el INE».</dd>
+              </div>
+              <div>
+                <dt>Lo redacta una IA</dt>
+                <dd>Se comprueban las cifras, no los matices. Antes de citar un dictamen, lee sus fuentes.</dd>
+              </div>
+              <div>
+                <dt>La afirmación es tuya</dt>
+                <dd>Respondes de ella y del uso que hagas del dictamen.</dd>
+              </div>
+              <div>
+                <dt>No es del INE</dt>
+                <dd>Es un proyecto independiente, sin afiliación ni respaldo del INE. Solo reutiliza sus datos.</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="art art-whole" aria-hidden="true">
+            <svg class="rays" aria-hidden="true" viewBox="0 0 2100 2100" preserveAspectRatio="xMidYMid meet" focusable="false"><g class="rays-turn"><use href="#rays-p" /></g></svg>
+            <div class="rig">
+              <span class="ly ly-arm"></span>
+              <div class="beam-g">
+                <span class="ly ly-beam ly-paper"></span>
+                <span class="ly ly-beam"></span>
+                <div class="pan-g pan-l"><span class="ly ly-pan-l"></span></div>
+                <div class="pan-g pan-r"><span class="ly ly-pan-r ly-paper"></span><span class="ly ly-pan-r"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pager">
+          <a class="prev" href="#modelo"><span class="arw" aria-hidden="true">←</span><span class="pname">Tu modelo</span></a>
+          <span class="count" aria-hidden="true">06 / 07</span>
+          <a class="next" href="#creditos">Créditos<span class="arw" aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <!-- 07. Credits, as in NOTICE where the site is concerned, and the footer's lines. -->
+      <section class="screen s-credits" id="creditos" aria-labelledby="creditos-t">
+        <div class="body">
+          <div class="col">
+            <h1 class="title" id="creditos-t" tabindex="-1">Créditos</h1>
+            <ul class="credits">
+              <li>
+                <strong>Datos.</strong> Fuente: Sitio web del INE: <a href="https://www.ine.es">www.ine.es</a>. Cifras
+                derivadas: elaboración propia con datos extraídos del sitio web del INE, según sus
+                <a href="https://www.ine.es/dyngs/AYU/index.htm?cid=125">condiciones de reutilización</a>. El INE no
+                participa ni lo respalda.
+              </li>
+              <li>
+                <strong>Servidor MCP del INE.</strong> <a href="https://github.com/es-ine/mcp">es-ine/mcp</a>
+                (EUPL-1.2), sin modificar y como proceso aparte. La imagen Docker lo incluye, con tini (MIT) y
+                dependencias npm de licencias permisivas (MIT, BSD, ISC).
+              </li>
+              <li>
+                <strong>Grabado.</strong> <cite>Rechtvaardigheid (Justitia)</cite>, de Jacob Matham a partir de
+                Hendrick Goltzius, 1597. Rijksmuseum, vía
+                <a href="https://commons.wikimedia.org/wiki/File:Rechtvaardigheid_(Justitia),_RP-P-OB-27.124.jpg">Wikimedia Commons</a>.
+                Dominio público (CC0).
+              </li>
+              <li>
+                <strong>Tipografías.</strong> Oswald (The Oswald Project Authors), EB Garamond (The EB Garamond
+                Project Authors) e IBM Plex Mono (IBM Corp.), sin modificar, con licencia
+                <a href="https://openfontlicense.org/open-font-license-official-text/">SIL OFL 1.1</a>.
+              </li>
+              <li>
+                <strong>Código.</strong>
+                <a href="https://github.com/iDiagoValeta/jovellanos/blob/main/LICENSE">Licencia MIT</a>, © 2026
+                Ignacio Diago Valeta. La lista completa de terceros está en
+                <a href="https://github.com/iDiagoValeta/jovellanos/blob/main/NOTICE">NOTICE</a>.
+              </li>
+            </ul>
+            <p lang="en" class="en">A local fact-checker for claims about Spain, on official INE data. Free and open source.</p>
+          </div>
+          <div class="art art-scales" aria-hidden="true">
+            <div class="rig">
+              <div class="beam-g">
+                <span class="ly ly-beam"></span>
+                <div class="pan-g pan-l"><span class="ly ly-pan-l"></span></div>
+                <div class="pan-g pan-r"><span class="ly ly-pan-r"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pager">
+          <a class="prev" href="#limites"><span class="arw" aria-hidden="true">←</span><span class="pname">Límites</span></a>
+          <span class="count" aria-hidden="true">07 / 07</span>
+          <a class="next" href="#inicio">Inicio<span class="arw" aria-hidden="true">↺</span></a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

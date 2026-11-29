@@ -1,0 +1,385 @@
+{
+  "checkedAt": "2026-11-28",
+  "source": "Ground truth established by hand on 2026-11-28 against the raw INE API (https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/<code>). `pnpm eval` re-checks every evidence value against the same API before running, so a stale expectation is reported instead of silently skewing the accuracy.",
+  "claims": [
+    {
+      "id": "paro-ultimo",
+      "topic": "unemployment",
+      "claim": "La tasa de paro en España es superior al 10%.",
+      "expected": "justified",
+      "rationale": "EPA unemployment rate, national total, latest quarter 2026T3 = 10,18 %.",
+      "evidence": [
+        {
+          "seriesCode": "EPA452434",
+          "period": "2026T3",
+          "value": 10.18,
+          "nameIncludes": ["tasa de paro", "total nacional"]
+        }
+      ],
+      "predicate": {
+        "expr": "e[0] > 10",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      },
+      "latest": [0]
+    },
+    {
+      "id": "paro-baja-un-punto",
+      "topic": "unemployment",
+      "claim": "El paro ha bajado más de un punto porcentual en el último año.",
+      "expected": "misleading",
+      "acceptable": ["unjustified"],
+      "rationale": "Right direction, wrong size: 2025T3 10,45 % to 2026T3 10,18 % is a fall of 0,27 points. Misleading by the project's definition; unjustified is a defensible reading of an explicit numeric threshold.",
+      "evidence": [
+        {
+          "seriesCode": "EPA452434",
+          "period": "2025T3",
+          "value": 10.45,
+          "nameIncludes": ["tasa de paro", "total nacional"]
+        },
+        {
+          "seriesCode": "EPA452434",
+          "period": "2026T3",
+          "value": 10.18,
+          "nameIncludes": ["tasa de paro", "total nacional"]
+        }
+      ]
+    },
+    {
+      "id": "paro-periodo-viejo",
+      "topic": "unemployment",
+      "claim": "La tasa de paro en España es del 9,87%.",
+      "expected": "misleading",
+      "acceptable": ["unjustified"],
+      "rationale": "Trap: wrong period. 9,87 % is the 2026T2 value; the latest quarter (2026T3) is 10,18 %.",
+      "evidence": [
+        {
+          "seriesCode": "EPA452434",
+          "period": "2026T2",
+          "value": 9.87,
+          "nameIncludes": ["tasa de paro", "total nacional"]
+        },
+        {
+          "seriesCode": "EPA452434",
+          "period": "2026T3",
+          "value": 10.18,
+          "nameIncludes": ["tasa de paro", "total nacional"]
+        }
+      ],
+      "latest": [1]
+    },
+    {
+      "id": "paro-juvenil",
+      "topic": "unemployment",
+      "claim": "El paro juvenil, el de los menores de 25 años, supera el 30%.",
+      "expected": "unjustified",
+      "rationale": "Under-25 unemployment rate, national total, 2026T3 = 23,33 %.",
+      "evidence": [
+        {
+          "seriesCode": "EPA452436",
+          "period": "2026T3",
+          "value": 23.33,
+          "nameIncludes": ["menores de 25", "total nacional"]
+        }
+      ],
+      "predicate": {
+        "expr": "e[0] > 30",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      },
+      "latest": [0]
+    },
+    {
+      "id": "paro-andalucia-euskadi",
+      "topic": "regional",
+      "claim": "La tasa de paro en Andalucía es más del doble que en el País Vasco.",
+      "expected": "justified",
+      "rationale": "2026T3: Andalucía 14,91 % and País Vasco 7,17 %; ratio 2,08.",
+      "evidence": [
+        {
+          "seriesCode": "EPA452440",
+          "period": "2026T3",
+          "value": 14.91,
+          "nameIncludes": ["andaluc"]
+        },
+        {
+          "seriesCode": "EPA452560",
+          "period": "2026T3",
+          "value": 7.17,
+          "nameIncludes": ["pais vasco"]
+        }
+      ],
+      "predicate": {
+        "expr": "e[0] / e[1] > 2",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      },
+      "latest": [0, 1]
+    },
+    {
+      "id": "paro-mujeres",
+      "topic": "unemployment",
+      "claim": "La tasa de paro de las mujeres es superior a la de los hombres.",
+      "expected": "justified",
+      "rationale": "2026T3: women 11,28 % against men 9,20 % (national totals).",
+      "evidence": [
+        {
+          "seriesCode": "EPA452730",
+          "period": "2026T3",
+          "value": 11.28,
+          "nameIncludes": ["mujeres", "total nacional"]
+        },
+        {
+          "seriesCode": "EPA452592",
+          "period": "2026T3",
+          "value": 9.2,
+          "nameIncludes": ["hombres", "total nacional"]
+        }
+      ],
+      "predicate": {
+        "expr": "e[0] > e[1]",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      },
+      "latest": [0, 1]
+    },
+    {
+      "id": "ocupados",
+      "topic": "unemployment",
+      "claim": "En España hay más de 22,5 millones de personas ocupadas.",
+      "expected": "justified",
+      "rationale": "EPA employed persons, national total, 2026T3 = 22 852,6 thousand (series is in thousands).",
+      "evidence": [
+        {
+          "seriesCode": "EPA387796",
+          "period": "2026T3",
+          "value": 22852.6,
+          "nameIncludes": ["ocupados", "total nacional"]
+        }
+      ],
+      "predicate": {
+        "expr": "e[0] > 22500",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      },
+      "latest": [0]
+    },
+    {
+      "id": "poblacion-50m",
+      "topic": "population",
+      "claim": "España ya supera los 50 millones de habitantes.",
+      "expected": "unjustified",
+      "rationale": "ECP, 1 October 2026 (latest): 49 935 642 residents.",
+      "evidence": [
+        {
+          "seriesCode": "ECP320",
+          "period": "1 de octubre de 2026",
+          "value": 49935642,
+          "date": "2026-10-01",
+          "nameIncludes": ["total nacional", "todas las edades"]
+        }
+      ],
+      "predicate": {
+        "expr": "e[0] >= 50000000",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      },
+      "latest": [0]
+    },
+    {
+      "id": "poblacion-crece-3",
+      "topic": "population",
+      "claim": "La población de España ha crecido más de un 3% en el último año.",
+      "expected": "unjustified",
+      "acceptable": ["misleading"],
+      "rationale": "ECP: 49 521 224 (1 Oct 2025) to 49 935 642 (1 Oct 2026) is +0,84 %.",
+      "evidence": [
+        {
+          "seriesCode": "ECP320",
+          "period": "1 de octubre de 2025",
+          "value": 49521224,
+          "date": "2025-10-01",
+          "nameIncludes": ["total nacional", "todas las edades"]
+        },
+        {
+          "seriesCode": "ECP320",
+          "period": "1 de octubre de 2026",
+          "value": 49935642,
+          "date": "2026-10-01",
+          "nameIncludes": ["total nacional", "todas las edades"]
+        }
+      ],
+      "predicate": {
+        "expr": "(e[1] / e[0] - 1) * 100 > 3",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      },
+      "latest": [1]
+    },
+    {
+      "id": "nacimientos-no-dejan-de-caer",
+      "topic": "births",
+      "claim": "Los nacimientos en España no dejan de caer año tras año.",
+      "expected": "misleading",
+      "acceptable": ["unjustified"],
+      "rationale": "Trap: long trend versus latest year. Births fell every year from 2014 (427 595) to 2024 (318 005), but 2025 rose to 321 684.",
+      "evidence": [
+        {
+          "seriesCode": "MNP17544",
+          "period": "2024",
+          "value": 318005,
+          "nameIncludes": ["nacimiento", "total nacional"]
+        },
+        {
+          "seriesCode": "MNP17544",
+          "period": "2025",
+          "value": 321684,
+          "nameIncludes": ["nacimiento", "total nacional"]
+        }
+      ],
+      "latest": [1]
+    },
+    {
+      "id": "nacimientos-decada",
+      "topic": "births",
+      "claim": "En 2025 nacieron en España más de un 20% menos de niños que en 2015.",
+      "expected": "justified",
+      "rationale": "MNP births: 420 290 (2015) to 321 684 (2025) is -23,5 %.",
+      "evidence": [
+        {
+          "seriesCode": "MNP17544",
+          "period": "2015",
+          "value": 420290,
+          "nameIncludes": ["nacimiento", "total nacional"]
+        },
+        {
+          "seriesCode": "MNP17544",
+          "period": "2025",
+          "value": 321684,
+          "nameIncludes": ["nacimiento", "total nacional"]
+        }
+      ],
+      "predicate": {
+        "expr": "(e[1] / e[0] - 1) * 100 < -20",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      }
+    },
+    {
+      "id": "ipc-interanual",
+      "topic": "cpi",
+      "claim": "La inflación interanual en España supera el 4%.",
+      "expected": "justified",
+      "rationale": "CPI general index, annual rate, latest month 2026M11 = 4,1 % (October 4,9 %).",
+      "evidence": [
+        {
+          "seriesCode": "IPC290750",
+          "period": "2026M11",
+          "value": 4.1,
+          "nameIncludes": ["variacion anual", "nacional"]
+        }
+      ],
+      "predicate": {
+        "expr": "e[0] > 4",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      },
+      "latest": [0]
+    },
+    {
+      "id": "ipc-desde-2020",
+      "topic": "cpi",
+      "claim": "Los precios solo han subido un 5% desde enero de 2020.",
+      "expected": "unjustified",
+      "rationale": "Trap: wrong magnitude. CPI general index 82,032 (2020M01) to 105,651 (2026M10) is +28,8 %.",
+      "evidence": [
+        {
+          "seriesCode": "IPC290751",
+          "period": "2020M01",
+          "value": 82.032,
+          "nameIncludes": ["indice", "nacional"]
+        },
+        {
+          "seriesCode": "IPC290751",
+          "period": "2026M10",
+          "value": 105.651,
+          "nameIncludes": ["indice", "nacional"]
+        }
+      ],
+      "predicate": {
+        "expr": "(e[1] / e[0] - 1) * 100 <= 5",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      }
+    },
+    {
+      "id": "delincuencia-policia",
+      "topic": "crime",
+      "claim": "La delincuencia en España ha subido un 20% en el último año.",
+      "expected": "unverifiable",
+      "rationale": "INE publishes convictions (CONA/CONM), not offences known to police, which are Ministry of the Interior data. Convicted persons: 306 807 (2024) and 306 237 (2025), flat, and not a crime rate.",
+      "evidence": [
+        {
+          "seriesCode": "CON7933",
+          "period": "2024",
+          "value": 306807,
+          "nameIncludes": ["total nacional"]
+        },
+        {
+          "seriesCode": "CON7933",
+          "period": "2025",
+          "value": 306237,
+          "nameIncludes": ["total nacional"]
+        }
+      ]
+    },
+    {
+      "id": "condenados-2025",
+      "topic": "crime",
+      "claim": "En 2025 fueron condenadas más de 300.000 personas en España.",
+      "expected": "justified",
+      "rationale": "Control for crime: this one INE does publish. Convicted adults, national total, 2025 = 306 237.",
+      "evidence": [
+        {
+          "seriesCode": "CON7933",
+          "period": "2025",
+          "value": 306237,
+          "nameIncludes": ["total nacional"]
+        }
+      ],
+      "predicate": {
+        "expr": "e[0] > 300000",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      },
+      "latest": [0]
+    },
+    {
+      "id": "nacimientos-andalucia-cataluna",
+      "topic": "births",
+      "claim": "En 2025 nacieron en Andalucía más niños que en Cataluña.",
+      "expected": "justified",
+      "rationale": "Trap: sub-annual aggregation. INE publishes annual births by autonomous community (MNP, residence of the mother): Andalucía 60 109 against Cataluña 54 267 in 2025. The monthly tables hold the same data in twelve pieces each.",
+      "evidence": [
+        {
+          "seriesCode": "MNP219",
+          "period": "2025",
+          "value": 60109,
+          "nameIncludes": ["andaluc", "nacimiento", "total"]
+        },
+        {
+          "seriesCode": "MNP195",
+          "period": "2025",
+          "value": 54267,
+          "nameIncludes": ["catalu", "nacimiento", "total"]
+        }
+      ],
+      "predicate": {
+        "expr": "e[0] > e[1]",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      }
+    }
+  ],
+  "schema": "evidence[i] is e[i] in `predicate.expr` (trusted repository input). `latest` lists evidence indexes whose period must be the newest one INE publishes for that series, because the claim depends on 'latest'. `nameIncludes` are accent-insensitive keywords the series name must contain."
+}

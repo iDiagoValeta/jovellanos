@@ -1,0 +1,7 @@
+packages:
+  - web
+
+# esbuild (pulled in by tsx and vitest) ships its binary through platform optional
+# dependencies; its postinstall is only a fallback and is not needed.
+allowBuilds:
+  esbuild: false

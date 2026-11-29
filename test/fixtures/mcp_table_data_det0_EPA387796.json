@@ -1,0 +1,56 @@
+{
+  "total_requests_processed": 1,
+  "response_reminder": "ALWAYS include the source of each data item in your response: operation (name and ID), table (name, ID, and URL), and applied filters. If you use multiple tables, indicate it for each data item.",
+  "results": [
+    {
+      "table_id": "65109",
+      "source": {
+        "operation": {
+          "id": "293",
+          "name": "Encuesta de Población Activa (EPA)"
+        },
+        "table": {
+          "id": "65109",
+          "name": "Ocupados por sexo y grupo de edad. Valores absolutos y porcentajes respecto del total de cada sexo",
+          "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=65109"
+        },
+        "applied_filters": ["18:454", "357:10559", "3:20258"],
+        "period": "latest 2 period(s) (nult=2)"
+      },
+      "applied_filters": ["18:454", "357:10559", "3:20258"],
+      "applied_period": "latest 2 period(s) (nult=2)",
+      "total_observations": 1,
+      "results": [
+        {
+          "COD": "EPA387796",
+          "Nombre": "Total Nacional. Ambos sexos. Total. Ocupados. Valor absoluto. ",
+          "T3_Unidad": "Personas",
+          "T3_Escala": "Miles",
+          "Notas": [
+            {
+              "texto": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176918&menu=ultiDatos&idp=1254735976595#~#https://www.ine.es/consul/serie.do?s=EPA87&nult=100&TB_iframe=true&position=center&width=700&height=500&L=0&nocab=1",
+              "Fk_TipoNota": 6,
+              "textoTipo": null
+            }
+          ],
+          "Data": [
+            {
+              "Fecha": "2026-07-01T00:00:00.000+02:00",
+              "T3_TipoDato": "Definitivo",
+              "T3_Periodo": "T3",
+              "Anyo": 2026,
+              "Valor": 22852.6
+            },
+            {
+              "Fecha": "2026-04-01T00:00:00.000+02:00",
+              "T3_TipoDato": "Definitivo",
+              "T3_Periodo": "T2",
+              "Anyo": 2026,
+              "Valor": 22779.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

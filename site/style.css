@@ -1,0 +1,1657 @@
+/*
+ * Jovellanos promo page. Same visual language as the app ("tinta y bermellón", web/src/style.css):
+ * a dark, quiet canvas (light on request or by system), huge light condensed display type, a
+ * classical serif for reading, a mono only for small labels and commands. Hairlines instead of
+ * boxes, lots of air, one engraved figure. Fonts are self-hosted Latin subsets (SIL OFL).
+ *
+ * Shared system with the app: a 4 px spacing scale, one reading measure, one control height, one
+ * type format per role, and the breakpoints 600 / 900 / 1200 / 1680 plus a short-screen query
+ * (max-height: 500px).
+ *
+ * The page is a set of screens: one section at a time fills the viewport under the header. Display
+ * sizes and gaps follow the viewport's height as well as its width, so each screen fits without
+ * scrolling. If one ever does not (a 320 px phone, a big text setting), the document scrolls: there
+ * is never a second scroll area inside the page.
+ */
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 700;
+  src: url("fonts/oswald-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  src: url("fonts/eb-garamond-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400 800;
+  src: url("fonts/eb-garamond-latin-wght-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+}
+
+:root {
+  /* Light theme. */
+  --bg: #f1ece3;
+  --ink: #17130f;
+  --dim: #4a443c;
+  --faint: #6e675d;
+  --rule: #e0d9cd;
+  --line: #cdc5b8;
+  --panel: #ece6dc;
+  --accent: #c8401f;
+  /* The accent as small text: #c8401f is 4.2:1 on the paper, this one 5.0:1. */
+  --accent-ink: #b33a1b;
+  --btn-bg: #17130f;
+  --btn-ink: #ef6a45;
+  --soft: rgba(23, 19, 15, 0.06);
+  --focus: #b33a1b;
+  --ray: #17130f;
+  --ray-alpha: 0.2;
+
+  --display: "Oswald", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --serif: "EB Garamond", "Garamond", "Iowan Old Style", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Spacing: a 4 px scale. */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+  --gutter: clamp(16px, 4vw, 40px);
+  /* The side padding, never less than the notch or rounded corner of the device. */
+  --pad-l: max(var(--gutter), env(safe-area-inset-left));
+  --pad-r: max(var(--gutter), env(safe-area-inset-right));
+  /* Room between the parts of a screen: it shrinks with the screen's height. */
+  --gap: clamp(var(--s-4), 3.6dvh, var(--s-7));
+  --max: 1280px;
+  /* Reading measure: about 70 characters of the reading serif. */
+  --measure: 600px;
+  --control: 40px;
+  --radius: 4px;
+
+  /*
+   * Type: one format per role, at every size. Display sizes follow the smaller of the width and
+   * the height; the home headline is always larger than a screen title.
+   */
+  --t-label: 400 11px / 1.3 var(--mono);
+  --t-code: 400 13px / 1.6 var(--mono);
+  --t-fine: 400 13.5px / 1.4 var(--serif);
+  --t-ui: 400 15px / 1.45 var(--serif);
+  --t-body: 400 17px / 1.5 var(--serif);
+  --t-read: 400 clamp(16px, min(1.1vw + 14px, 1.6dvh + 6px), 19.5px) / 1.5 var(--serif);
+  --t-btn: 400 14px / 1 var(--display);
+  --d-item: 300 clamp(21px, min(2.3vw, 3.6dvh), 30px) / 1.1 var(--display);
+  --d-section: 200 clamp(32px, min(4.8vw, 7.4dvh), 76px) / 1 var(--display);
+  --d-hero: 200 clamp(36px, min(6.4vw, 9.8dvh), 104px) / 0.98 var(--display);
+  /* The copy buttons: compact for a mouse, a full control for a finger. */
+  --copy-h: 32px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light;
+}
+@media (pointer: coarse) {
+  :root {
+    --control: 44px;
+    --copy-h: var(--control);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15120f;
+    --ink: #ece6da;
+    --dim: #bdb5a8;
+    --faint: #8f877b;
+    --rule: #28231e;
+    --line: #3a332c;
+    --panel: #1c1814;
+    --accent: #e2502c;
+    --accent-ink: #e2502c;
+    --btn-bg: #ece6da;
+    --btn-ink: #b23a1b;
+    --soft: rgba(236, 230, 218, 0.07);
+    --focus: #e2502c;
+    --ray: #ece6da;
+    --ray-alpha: 0.22;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15120f;
+  --ink: #ece6da;
+  --dim: #bdb5a8;
+  --faint: #8f877b;
+  --rule: #28231e;
+  --line: #3a332c;
+  --panel: #1c1814;
+  --accent: #e2502c;
+  --accent-ink: #e2502c;
+  --btn-bg: #ece6da;
+  --btn-ink: #b23a1b;
+  --soft: rgba(236, 230, 218, 0.07);
+  --focus: #e2502c;
+  --ray: #ece6da;
+  --ray-alpha: 0.22;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+/* If the document ever scrolls, its one scrollbar is thin and in the theme's colours. */
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+/* The header, then one screen filling the rest of the viewport. */
+body {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: var(--t-body);
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+pre {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+}
+/* Links inside running text: the accent, with a thin underline. */
+.more a,
+.credits a {
+  color: var(--accent-ink);
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent-ink) 45%, transparent);
+  text-underline-offset: 4px;
+}
+.more a:where(:hover),
+.credits a:where(:hover) {
+  text-decoration-color: currentColor;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+code {
+  font: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+/* A screen's title takes focus when the screen opens, for screen readers; it draws no ring. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: hidden must beat any display rule */
+  display: none !important;
+}
+.mono {
+  font-family: var(--mono);
+  font-size: 0.82em;
+}
+.faint {
+  color: var(--faint);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: var(--s-2);
+  top: -64px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control);
+  padding: 0 var(--s-4);
+  background: var(--btn-bg);
+  color: var(--bg);
+  font: var(--t-ui);
+}
+.skip:focus {
+  top: var(--s-2);
+}
+/* A tiny mono label, quiet and uppercase: the machine's voice for headings of small things. */
+.label {
+  font: var(--t-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.lede,
+.intro,
+.limits dd {
+  max-width: var(--measure);
+}
+
+/* ---- the page container ---- */
+.top,
+.screen {
+  width: 100%;
+  max-width: calc(var(--max) + var(--pad-l) + var(--pad-r));
+  margin-inline: auto;
+  padding-left: var(--pad-l);
+  padding-right: var(--pad-r);
+}
+
+/* ---- top bar ---- */
+.top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  background: var(--bg);
+  align-items: center;
+  gap: var(--s-5);
+  padding-top: max(var(--s-3), env(safe-area-inset-top));
+  padding-bottom: var(--s-3);
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--control);
+  font: 300 26px / 1 var(--display);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wordmark .dia {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+.nav {
+  margin-left: auto;
+}
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  column-gap: var(--s-5);
+}
+.nav-list a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control);
+  font: var(--t-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--dim);
+}
+.nav-list a:where(:hover) {
+  color: var(--ink);
+}
+.ext {
+  margin-left: var(--s-1);
+}
+/*
+ * The current screen: ink and a vermilion rule under the link. aria-current comes from site.js;
+ * the :has() rules mark the same link without JavaScript.
+ */
+.nav-list a[aria-current="page"],
+:root:not(.js) body:not(:has(.screen:target)) .nav-list a[href="#inicio"],
+:root:not(.js) body:has(#como-funciona:target) .nav-list a[href="#como-funciona"],
+:root:not(.js) body:has(#conversacion:target) .nav-list a[href="#conversacion"],
+:root:not(.js) body:has(#instalar:target) .nav-list a[href="#instalar"],
+:root:not(.js) body:has(#modelo:target) .nav-list a[href="#modelo"],
+:root:not(.js) body:has(#limites:target) .nav-list a[href="#limites"],
+:root:not(.js) body:has(#creditos:target) .nav-list a[href="#creditos"] {
+  color: var(--ink);
+}
+.nav-list a[aria-current="page"]::after,
+:root:not(.js) body:not(:has(.screen:target)) .nav-list a[href="#inicio"]::after,
+:root:not(.js) body:has(#como-funciona:target) .nav-list a[href="#como-funciona"]::after,
+:root:not(.js) body:has(#conversacion:target) .nav-list a[href="#conversacion"]::after,
+:root:not(.js) body:has(#instalar:target) .nav-list a[href="#instalar"]::after,
+:root:not(.js) body:has(#modelo:target) .nav-list a[href="#modelo"]::after,
+:root:not(.js) body:has(#limites:target) .nav-list a[href="#limites"]::after,
+:root:not(.js) body:has(#creditos:target) .nav-list a[href="#creditos"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0.14em;
+  bottom: 6px;
+  height: 1px;
+  background: var(--accent);
+}
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--control);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--ink);
+  font: var(--t-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.menu-btn:hover {
+  border-color: var(--faint);
+}
+.menu-btn svg {
+  transition: transform 0.2s var(--ease);
+}
+.menu-btn[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--control);
+  height: var(--control);
+  margin-right: calc(-1 * var(--s-2));
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--dim);
+}
+.theme-toggle:hover {
+  color: var(--ink);
+  background: var(--soft);
+}
+/* The icon shows what you switch to: the sun in the dark, the moon in the light. */
+.theme-toggle .i-moon {
+  display: none;
+}
+:root[data-theme="light"] .theme-toggle .i-sun {
+  display: none;
+}
+:root[data-theme="light"] .theme-toggle .i-moon {
+  display: block;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .theme-toggle .i-sun {
+    display: none;
+  }
+  :root:not([data-theme="dark"]) .theme-toggle .i-moon {
+    display: block;
+  }
+}
+
+/*
+ * Below 900, with JavaScript: the links fold into a menu under a button that names the current
+ * screen. Without JavaScript they stay a small wrapped row, still the navigation.
+ */
+@media (max-width: 899px) {
+  .top {
+    flex-wrap: wrap;
+    gap: 0 var(--s-3);
+  }
+  .js .top {
+    flex-wrap: nowrap;
+  }
+  .nav-home {
+    display: none;
+  }
+  .js .nav-home {
+    display: list-item;
+  }
+  .nav-list {
+    column-gap: var(--s-4);
+  }
+  .js .nav-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--s-2) var(--pad-r) var(--s-4) var(--pad-l);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    box-shadow: 0 24px 32px -24px rgba(0, 0, 0, 0.35);
+  }
+  .js .nav:not(.open) .nav-list {
+    display: none;
+  }
+  .js .nav-list a {
+    width: 100%;
+    min-height: var(--control);
+    border-top: 1px solid var(--rule);
+    font: var(--t-body);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .js .nav-list li:first-child a {
+    border-top: 0;
+  }
+  /* In the open menu the current screen is marked by a short vermilion rule at the left. */
+  .js .nav-list a[aria-current="page"] {
+    padding-left: var(--s-4);
+  }
+  .js .nav-list a[aria-current="page"]::after {
+    right: auto;
+    bottom: auto;
+    top: calc(50% - 8px);
+    width: 2px;
+    height: 16px;
+  }
+  :root:not(.js) .nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+  :root:not(.js) .nav .nav-list {
+    justify-content: flex-start;
+  }
+  :root:not(.js) .nav .nav-list li a {
+    min-height: 32px;
+  }
+}
+/* At 320 px the header's three controls need tighter spacing to stay within the width. */
+@media (max-width: 399px) {
+  .js .top {
+    column-gap: var(--s-2);
+  }
+  .menu-btn {
+    padding: 0 var(--s-2);
+    letter-spacing: 0.06em;
+  }
+}
+@media (min-width: 900px) {
+  .menu-btn {
+    /* biome-ignore lint/complexity/noImportantStyles: the menu button only exists on small screens */
+    display: none !important;
+  }
+  .nav-home {
+    display: none;
+  }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .nav-list {
+    column-gap: var(--s-4);
+  }
+  .nav-list a {
+    letter-spacing: 0.1em;
+  }
+  .top {
+    gap: var(--s-4);
+  }
+}
+
+/* ---- screens ---- */
+main {
+  display: grid;
+  min-width: 0;
+  overflow: clip;
+}
+/*
+ * One screen at a time: the one the fragment names, or the first. Browsers without :has() show the
+ * first screen above the named one, which still works, with a scroll.
+ */
+.screen {
+  position: relative;
+  display: none;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  padding-bottom: max(var(--s-2), env(safe-area-inset-bottom));
+  /* Larger than any offset, so opening a screen scrolls the document to its very top. */
+  scroll-margin-top: 100vh;
+  /* The height between the header and the pager: what a screen's content and art may take. */
+  --free: calc(100dvh - 128px - 2 * var(--gap));
+}
+.screen:target,
+#inicio {
+  display: grid;
+}
+main:has(.screen:target) #inicio:not(:target) {
+  display: none;
+}
+/*
+ * A screen's content is one block, centred in the height between the header and the pager, so the
+ * room left over is shared above and below it instead of pooling under the text.
+ */
+.screen > .body {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+  padding-block: var(--gap);
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+/* A screen title: huge light condensed display, nothing after it. */
+.title {
+  font: var(--d-section);
+  letter-spacing: -0.03em;
+}
+.intro {
+  margin-top: calc(var(--s-3) - var(--gap));
+  font: var(--t-read);
+  color: var(--dim);
+}
+/* A small vermilion number before an item: the steps, and what to do after installing. */
+.n {
+  margin-right: var(--s-3);
+  font: var(--t-label);
+  letter-spacing: 0.12em;
+  color: var(--accent-ink);
+}
+
+/* ---- the pager: where you are, and the screens on either side ---- */
+.pager {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  margin-top: var(--s-3);
+  border-top: 1px solid var(--rule);
+  font: var(--t-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.pager a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--control);
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--dim);
+}
+.pager a:hover {
+  color: var(--ink);
+}
+.pager .arw {
+  color: var(--accent-ink);
+}
+.pager .next {
+  margin-left: auto;
+}
+
+/* ---- buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control);
+  padding: 0 var(--s-5);
+  border: 1px solid var(--btn-bg);
+  border-radius: var(--radius);
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font: var(--t-btn);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    opacity 0.15s,
+    border-color 0.15s;
+}
+.btn:hover {
+  opacity: 0.86;
+}
+.btn.soft {
+  border-color: transparent;
+  background: var(--soft);
+  color: var(--ink);
+}
+.btn.soft:hover {
+  border-color: var(--line);
+  opacity: 1;
+}
+
+/*
+ * ---- the engraving ----
+ * Justice's arm holding the scales, always whole and contained in its box: the arm and hand, the
+ * beam with its tongue, and each pan with its cords are separate layers of the same cut-out,
+ * stacked in one box so that at rest they are the print exactly. The beam hangs from the fingers
+ * and sways a degree or so; each pan hangs from its end of the beam and follows a little late. The
+ * moving parts carry their own paper where they cross the arm, and under it the arm's hatching
+ * goes on, so a sway never opens a gap. The arm fades out where it leaves the print.
+ *
+ * Two framings: the whole figure (.art-whole) and the scales alone (.art-scales), the same layers
+ * without the arm, boxed to the scales' own outline plus room for the swing.
+ */
+.art {
+  position: relative;
+  flex: none;
+  align-self: center;
+  pointer-events: none;
+}
+.art-whole {
+  width: var(--art-w);
+  aspect-ratio: 1251 / 1779;
+}
+.art-scales {
+  width: var(--art-w);
+  aspect-ratio: 1114 / 1520;
+}
+.rig,
+.ly,
+.beam-g,
+.pan-g {
+  position: absolute;
+  inset: 0;
+}
+/*
+ * The rig reaches 5 % past the art's box on every side, so its reveal mask never clips a pan at the
+ * end of its swing; its layers sit back on the art's box. The mask is the ink reveal: a gradient
+ * three boxes tall whose opaque top slides down over the figure (see "motion" below). Under a
+ * mouse the figure and its rays drift a few pixels apart (site.js sets the offsets).
+ */
+.rig {
+  inset: -5%;
+  -webkit-mask-image: linear-gradient(#000 40%, transparent 60%);
+  mask-image: linear-gradient(#000 40%, transparent 60%);
+  -webkit-mask-size: 100% 300%;
+  mask-size: 100% 300%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  translate: var(--par-x, 0) var(--par-y, 0);
+  transition: translate 0.8s var(--ease);
+  animation: ink 0.85s cubic-bezier(0.33, 0, 0.2, 1) 0.1s both;
+}
+.rig > * {
+  inset: 4.5455%;
+}
+.art-scales .rig {
+  inset: auto;
+  left: -6.7953%;
+  top: -22.763%;
+  width: 122.298%;
+  height: 127.039%;
+}
+.art-scales .rig > * {
+  inset: 3.9358% 4.0884%;
+}
+.ly {
+  display: block;
+  background-color: var(--ink);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.ly-arm {
+  -webkit-mask-image: url("img/justitia-arm.webp");
+  mask-image: url("img/justitia-arm.webp");
+}
+.ly-beam {
+  -webkit-mask-image: url("img/justitia-beam.webp");
+  mask-image: url("img/justitia-beam.webp");
+}
+.ly-pan-l {
+  -webkit-mask-image: url("img/justitia-pan-left.webp");
+  mask-image: url("img/justitia-pan-left.webp");
+}
+.ly-pan-r {
+  -webkit-mask-image: url("img/justitia-pan-right.webp");
+  mask-image: url("img/justitia-pan-right.webp");
+}
+.ly-paper {
+  background-color: var(--bg);
+}
+.ly-beam.ly-paper {
+  -webkit-mask-image: url("img/justitia-beam-paper.webp");
+  mask-image: url("img/justitia-beam-paper.webp");
+}
+.ly-pan-r.ly-paper {
+  -webkit-mask-image: url("img/justitia-pan-right-paper.webp");
+  mask-image: url("img/justitia-pan-right-paper.webp");
+}
+/* The pivots: the fingers' grip on the tongue, and the knot at each end of the beam. */
+.beam-g {
+  transform-origin: 32.29% 20.07%;
+  animation: sway 8s 0.9s infinite backwards;
+}
+.pan-g {
+  animation: counter 8s 1.6s infinite backwards;
+}
+.pan-l {
+  transform-origin: 8.31% 56.04%;
+}
+.pan-r {
+  transform-origin: 68.75% 56.04%;
+}
+/*
+ * The rays: a box larger than the art, centred on the beam, so no edge ever shows. They fade out
+ * radially and are hidden behind the solid things (arm, hand, beam, pans) by their silhouette.
+ */
+.rays {
+  position: absolute;
+  left: -72.5%;
+  top: -25.3%;
+  width: 210%;
+  aspect-ratio: 1;
+  height: auto;
+  overflow: visible;
+  opacity: var(--ray-alpha);
+  -webkit-mask:
+    radial-gradient(closest-side, #000 34%, rgba(0, 0, 0, 0.5) 55%, transparent 82%),
+    url("img/scales-silhouette.webp") 65.8% 53% / 47.6% auto no-repeat;
+  -webkit-mask-composite: source-out;
+  mask:
+    radial-gradient(closest-side, #000 34%, rgba(0, 0, 0, 0.5) 55%, transparent 82%) subtract,
+    url("img/scales-silhouette.webp") 65.8% 53% / 47.6% auto no-repeat;
+  translate: calc(var(--par-x, 0px) * -0.6) calc(var(--par-y, 0px) * -0.6);
+  transition: translate 0.8s var(--ease);
+  animation: fade-in 2s var(--ease) both;
+}
+.rays path,
+.rays use {
+  fill: none;
+  stroke: var(--ray);
+  stroke-width: 1.3;
+}
+.rays-turn {
+  transform-origin: 1050px 1050px;
+  animation: turn 240s linear infinite;
+}
+/* The rays' one path, drawn once and reused by every engraving that has them. */
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---- 01 home ---- */
+.s-home {
+  /* The rays stay inside the home screen: they never reach under the header. */
+  overflow: clip;
+}
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+.s-home h1 {
+  max-width: 12em;
+  font: var(--d-hero);
+  letter-spacing: -0.03em;
+}
+.s-home strong {
+  display: block;
+  margin-top: 0.1em;
+  font-weight: 300;
+}
+.lede {
+  font: var(--t-read);
+  color: var(--dim);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+.note {
+  max-width: var(--measure);
+  font: var(--t-ui);
+  color: var(--faint);
+}
+
+/* ---- 02 how it works: four short steps and one capture ---- */
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(var(--s-3), 2dvh, var(--s-5));
+}
+.steps li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding-top: clamp(var(--s-2), 1.4dvh, var(--s-3));
+  border-top: 1px solid var(--line);
+}
+.steps h2,
+.path h2,
+.limits dt {
+  font: var(--d-item);
+  letter-spacing: -0.015em;
+}
+.steps .n {
+  vertical-align: 0.45em;
+}
+.steps p {
+  font: var(--t-ui);
+  color: var(--dim);
+}
+.steps em {
+  color: var(--ink);
+}
+/* Captures: hairline frames, no shadows. Only the theme's own capture shows. */
+.frame {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.zoom {
+  display: block;
+  cursor: zoom-in;
+}
+figcaption {
+  margin-top: var(--s-2);
+  font: var(--t-ui);
+  color: var(--faint);
+}
+.shot-light {
+  display: none;
+}
+:root[data-theme="light"] .shot-light {
+  display: block;
+}
+:root[data-theme="light"] .shot-dark {
+  display: none;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .shot-light {
+    display: block;
+  }
+  :root:not([data-theme="dark"]) .shot-dark {
+    display: none;
+  }
+}
+.shot-wide {
+  display: none;
+}
+/*
+ * Phones with the height for it: a thumbnail of the phone capture, cropped by a fixed ratio from the
+ * headline to just below the verdict, small enough that its verdict is no larger than the title.
+ */
+.shot-phone {
+  display: none;
+  align-items: flex-end;
+  gap: var(--s-4);
+}
+.shot-phone .frame {
+  flex: none;
+  order: 2;
+  width: min(48%, 180px);
+  aspect-ratio: 750 / 430;
+}
+/* The link is the thumbnail's own size, so the cropped-off part of the capture never sits under the pager. */
+.shot-phone .zoom {
+  height: 100%;
+  overflow: hidden;
+}
+.shot-phone img {
+  margin-top: -38%;
+}
+.shot-phone figcaption {
+  margin-top: 0;
+}
+@media (max-width: 599px) and (min-height: 700px) {
+  .shot-phone {
+    display: flex;
+  }
+}
+
+/* ---- 03 conversation: the reader's question and a reply over verified figures ---- */
+.talk {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  max-width: 34em;
+}
+.bubble {
+  align-self: flex-end;
+  max-width: 24em;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--radius);
+  background: var(--soft);
+  color: var(--ink);
+  font: var(--t-read);
+  font-style: italic;
+}
+.bubble q {
+  quotes: none;
+}
+.reply {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding-left: var(--s-4);
+  border-left: 1px solid var(--accent);
+  font: var(--t-read);
+  color: var(--dim);
+}
+.reply .ref {
+  font: var(--t-label);
+  color: var(--accent-ink);
+}
+
+/* ---- 04 install and 05 model: paths, commands on a quiet panel ---- */
+.paths {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap) var(--s-7);
+}
+.path {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+}
+.path h2 .faint {
+  margin-left: var(--s-1);
+  font: var(--t-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.req {
+  font: var(--t-ui);
+  color: var(--dim);
+}
+/*
+ * Long lines wrap instead of scrolling, so a block never becomes a second scroll area; a wrapped
+ * line is indented, so it never reads as a command of its own.
+ */
+pre {
+  padding: var(--s-3);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  font: var(--t-code);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-indent: 2ch hanging each-line;
+  tab-size: 2;
+}
+.path pre {
+  margin-top: auto;
+}
+/* The copy button sits in the path's corner, beside its heading, so commands keep the full width. */
+.copy {
+  position: absolute;
+  top: var(--s-2);
+  right: 0;
+  min-height: var(--copy-h);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--dim);
+  font: var(--t-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.copy:hover {
+  color: var(--ink);
+  border-color: var(--faint);
+}
+/* Tabs (phones and short screens, from site.js): one path at a time, under a quiet row of names. */
+:root.tabbed .paths {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--s-3);
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s-5);
+}
+.tabs [role="tab"] {
+  position: relative;
+  min-height: var(--control);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font: var(--t-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.tabs [aria-selected="true"] {
+  color: var(--ink);
+}
+.tabs [aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0.12em;
+  bottom: 6px;
+  height: 1px;
+  background: var(--accent);
+}
+:root.tabbed .path {
+  position: static;
+  border-top: 0;
+  padding-top: 0;
+}
+/* With tabs, the tab names the path: its heading is left to screen readers, its copy button goes up to the tab row. */
+:root.tabbed .path h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:root.tabbed .tabs {
+  padding-right: 88px;
+  column-gap: var(--s-4);
+}
+:root.tabbed .copy {
+  top: calc((var(--control) - var(--copy-h)) / 2);
+}
+/* After the commands: two numbered steps, then where to look if something fails. */
+.then {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  max-width: var(--measure);
+}
+.howto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  font: var(--t-ui);
+  color: var(--ink);
+}
+.more {
+  font: var(--t-ui);
+  color: var(--dim);
+}
+
+/* ---- 06 limits: rows between hairlines, like a list of plain answers ---- */
+.limits {
+  border-bottom: 1px solid var(--line);
+}
+.limits > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-1) var(--s-7);
+  padding: clamp(var(--s-3), 2.2dvh, var(--s-5)) 0;
+  border-top: 1px solid var(--line);
+}
+.limits dd {
+  font: var(--t-read);
+  color: var(--dim);
+}
+
+/* ---- 07 credits: the small print, in the one small-print format ---- */
+.credits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3) var(--s-7);
+  font: var(--t-fine);
+  color: var(--dim);
+}
+.credits li {
+  max-width: 62ch;
+}
+.credits strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+.en {
+  font: var(--t-ui);
+  font-style: italic;
+  color: var(--faint);
+}
+
+/*
+ * ---- phones and tablets (< 900): one column, the art above the words ----
+ * The home engraving is sized by what the screen's height leaves (the narrower the screen, the
+ * taller its words); the scales head the conversation, and on tablets the credits, when there is
+ * room. Limits, with the most to read, keep the whole figure for tablets only.
+ */
+@media (max-width: 899px) {
+  .art {
+    order: -1;
+  }
+  .s-home {
+    --art-w: clamp(110px, (100dvh - 560px - 10vw) * 0.703, 330px);
+  }
+  .s-home .body {
+    text-align: center;
+  }
+  /* The scales, not the box, sit on the centre line: the arm trails off to the right. */
+  .s-home .art,
+  .s-limits .art {
+    translate: 6% 0;
+  }
+  .s-home .hero-text {
+    align-items: center;
+  }
+  .s-home .ctas {
+    justify-content: center;
+  }
+  .s-talk,
+  .s-credits {
+    --art-w: clamp(64px, (100dvh - 720px) * 0.9, 220px);
+  }
+  .s-limits {
+    --art-w: clamp(100px, (100dvh - 700px) * 0.703, 300px);
+  }
+}
+@media (max-width: 899px) and (max-height: 799px) {
+  .s-talk .art,
+  .s-credits .art {
+    display: none;
+  }
+}
+@media (max-width: 599px), (max-width: 899px) and (max-height: 899px) {
+  .s-limits .art,
+  .s-credits .art {
+    display: none;
+  }
+}
+@media (max-width: 599px) {
+  .menu-btn {
+    min-width: 0;
+    max-width: 46vw;
+  }
+  .menu-now {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pager .pname {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .pager .prev {
+    min-width: var(--control);
+  }
+}
+@media (max-width: 399px) {
+  .wordmark {
+    gap: var(--s-2);
+    font-size: 22px;
+  }
+}
+/* Tall phones: the model's one tab at a time reads at the reading size, so the screen is filled. */
+@media (max-width: 599px) and (min-height: 760px) {
+  .s-model .req {
+    font: var(--t-read);
+  }
+}
+/* Short phones: the limits read in the interface serif and the English line gives way. */
+@media (max-width: 599px) and (max-height: 700px) {
+  .s-limits .limits dd {
+    font: var(--t-ui);
+  }
+  .en {
+    display: none;
+  }
+}
+/* Very short phones: tighter gaps, and the engraving gives its room to the words. */
+@media (max-width: 599px) and (max-height: 640px) {
+  :root {
+    --gap: var(--s-3);
+  }
+  .s-home .art,
+  .s-install .intro {
+    display: none;
+  }
+  .limits > div {
+    padding: var(--s-2) 0;
+  }
+  pre {
+    padding: var(--s-2) var(--s-3);
+  }
+}
+
+/* ---- 600 and up: tablets portrait ---- */
+@media (min-width: 600px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-6);
+  }
+  .limits > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  }
+  .credits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 600px) and (min-height: 760px) {
+  .shot-wide {
+    display: block;
+  }
+}
+
+/*
+ * ---- 900 and up: two columns per screen ----
+ * Every screen is the same grid: words and a visual side by side, one gutter between them, both
+ * centred on the same horizontal line. Screens led by their words give the art the narrower
+ * column; screens led by a capture or by commands give it to them.
+ */
+@media (min-width: 900px) {
+  /*
+   * On a desktop the reading sizes grow with the screen's height too, so a tall screen is filled
+   * by larger words rather than by empty bands above and below them.
+   */
+  :root {
+    --t-code: 400 clamp(13px, 1.6dvh, 18px) / 1.6 var(--mono);
+    --t-ui: 400 clamp(15px, 1.7dvh, 18.5px) / 1.45 var(--serif);
+    --t-read: 400 clamp(16px, min(1.1vw + 14px, 1.6dvh + 6px), 22px) / 1.5 var(--serif);
+    --d-item: 300 clamp(21px, min(2.3vw, 3.4dvh), 36px) / 1.1 var(--display);
+    --d-section: 200 clamp(32px, min(4.8vw, 7.8dvh), 88px) / 1 var(--display);
+  }
+  .screen {
+    --gutter-x: clamp(var(--s-7), 5vw, var(--s-9));
+  }
+  pre {
+    padding: clamp(var(--s-3), 1.6dvh, var(--s-5));
+  }
+  .paths {
+    row-gap: calc(var(--gap) * 1.4);
+  }
+  .path {
+    gap: clamp(var(--s-2), 1.1dvh, var(--s-3));
+  }
+  .screen > .body {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--gutter-x);
+    align-items: center;
+  }
+  .s-install > .body,
+  .s-model > .body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  /* The capture is the screen's visual: it takes the larger share. */
+  .s-how > .body {
+    grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr);
+  }
+  .screen > .body > .art {
+    justify-self: end;
+  }
+  /* The art's height is what the screen leaves; its width never exceeds its column. */
+  .s-home,
+  .s-limits {
+    --art-w: min(100%, var(--free) * 0.703, 600px);
+  }
+  .s-talk,
+  .s-credits {
+    --art-w: min(100%, var(--free) * 0.86 * 0.733, 460px);
+  }
+  .s-how .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shot-wide {
+    display: block;
+  }
+  .s-install > .body {
+    grid-template-areas:
+      "head paths"
+      "then paths";
+    grid-template-rows: auto auto;
+    row-gap: var(--gap);
+    align-content: center;
+  }
+  .s-install .head {
+    grid-area: head;
+    align-self: end;
+  }
+  .s-install .paths {
+    grid-area: paths;
+  }
+  .s-install .then {
+    grid-area: then;
+    align-self: start;
+  }
+  .s-install .howto,
+  .s-install .more,
+  .s-install .req {
+    font: var(--t-read);
+  }
+  .s-install .paths {
+    row-gap: calc(var(--gap) * 1.8);
+  }
+  .s-model .paths {
+    border-bottom: 1px solid var(--line);
+    row-gap: 0;
+  }
+  .s-model .path {
+    display: grid;
+    grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: var(--s-3) var(--s-5);
+    align-items: start;
+    padding: clamp(var(--s-3), 2.4dvh - 4px, var(--s-6)) 0;
+  }
+  .s-model .path h2 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .s-model .path h2 .faint {
+    display: block;
+    margin: var(--s-1) 0 0;
+  }
+  .s-model .path .req {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .s-model .path pre {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+  }
+  .s-model .path .copy {
+    position: static;
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    align-self: end;
+  }
+  .credits {
+    grid-template-columns: minmax(0, 1fr);
+    font: var(--t-ui);
+  }
+}
+
+/* ---- 1680 and up: the composition stays one block, centred, whatever the width ---- */
+@media (min-width: 1680px) {
+  :root {
+    --max: 1360px;
+  }
+}
+
+/* ---- short screens (landscape phones): everything in a row, small art, no captures ---- */
+@media (max-height: 500px) and (min-width: 600px) {
+  :root {
+    --gap: var(--s-3);
+    /* Still larger than a screen title (32 px here). */
+    --d-hero: 200 clamp(33px, min(6.4vw, 8.8dvh), 104px) / 0.98 var(--display);
+  }
+  .top {
+    padding-top: max(var(--s-2), env(safe-area-inset-top));
+    padding-bottom: var(--s-1);
+  }
+  .pager {
+    margin-top: var(--s-1);
+  }
+  pre {
+    padding: var(--s-2) var(--s-3);
+  }
+  .screen {
+    --free: calc(100dvh - 104px - 2 * var(--gap));
+  }
+  .screen > .body {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--s-6);
+    align-items: center;
+  }
+  .art {
+    order: 0;
+  }
+  .screen > .body {
+    padding-block: var(--s-1);
+  }
+  /* The home's words take whatever the engraving leaves. */
+  .s-home > .body {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .screen > .body > .art {
+    justify-self: end;
+    translate: none;
+  }
+  /* Only the home keeps its engraving here; the other screens give the room to their words. */
+  .s-talk .art,
+  .s-limits .art,
+  .s-credits .art {
+    display: none;
+  }
+  .s-talk > .body,
+  .s-limits > .body,
+  .s-credits > .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The conversation: the words on the left, the exchange on the right. */
+  .s-talk .col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--s-6);
+    align-items: start;
+  }
+  .s-talk .talk {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .s-home .body {
+    text-align: start;
+  }
+  .s-home .hero-text {
+    align-items: stretch;
+  }
+  .s-home .ctas {
+    justify-content: flex-start;
+  }
+  .s-home {
+    --art-w: min(22vw, var(--free) * 0.703);
+  }
+  .s-how > .body,
+  .s-install > .body,
+  .s-model > .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .steps,
+  .s-how .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--s-4);
+  }
+  .shot-wide {
+    display: none;
+  }
+  .head {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--s-5);
+  }
+  .head .intro {
+    margin-top: 0;
+    font: var(--t-ui);
+  }
+  /* Install: the commands, and beside them what comes next. */
+  .s-install > .body {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas:
+      "head head"
+      "paths then";
+    column-gap: var(--s-5);
+  }
+  .s-install .head {
+    grid-area: head;
+  }
+  .s-install .paths {
+    grid-area: paths;
+  }
+  .s-install .then {
+    grid-area: then;
+    padding-top: calc(var(--control) + var(--s-3));
+  }
+  .s-limits .limits dd {
+    font: var(--t-ui);
+  }
+  .limits > div {
+    padding: var(--s-2) 0;
+  }
+  /* Credits flow in balanced columns rather than rows of unequal items. */
+  .credits {
+    display: block;
+    columns: 3;
+    column-gap: var(--s-5);
+  }
+  .credits li {
+    break-inside: avoid;
+    margin-bottom: var(--s-2);
+  }
+  .en {
+    display: none;
+  }
+}
+
+/*
+ * ---- motion ----
+ * A screen opens with a short, quiet rise of its words while its art is inked in from the top, the
+ * hand first and the pans last. Then the scales keep a slow balance: the beam tilts a degree and a
+ * half each way around the fingers' grip, and the pans, hanging from its ends, swing back a moment
+ * later, eight seconds a cycle, eased like a pendulum. The rays turn once in four minutes. Only
+ * transform, opacity and mask move; everything waits while the tab is hidden (site.js) and nothing
+ * moves at all with reduced motion.
+ */
+.screen:target > .body > :not(.art),
+#inicio > .body > :not(.art) {
+  animation: rise 0.5s var(--ease) both;
+}
+.paused .art *,
+.paused .rays-turn {
+  animation-play-state: paused;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes ink {
+  from {
+    opacity: 0;
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+  }
+  to {
+    opacity: 1;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+/* Sine-shaped: quickest through the level, slowest at each end, as a pendulum. */
+@keyframes sway {
+  0% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1);
+  }
+  25% {
+    transform: rotate(1.5deg);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+  75% {
+    transform: rotate(-1.5deg);
+    animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes counter {
+  0% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1);
+  }
+  25% {
+    transform: rotate(-1.1deg);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+  75% {
+    transform: rotate(1.1deg);
+    animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Every animation and transition stops, whatever rule set it. */
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion overrides every rule */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion overrides every rule */
+    transition: none !important;
+  }
+}

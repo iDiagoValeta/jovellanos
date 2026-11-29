@@ -1,0 +1,59 @@
+Jovellanos
+Copyright (c) 2026 Ignacio Diago Valeta
+Licensed under the MIT License (see LICENSE).
+
+This product includes or uses the third-party works below. Their licences apply to them, not
+the MIT License.
+
+-------------------------------------------------------------------------------------------
+INE MCP server (es-ine/mcp), EUPL-1.2
+-------------------------------------------------------------------------------------------
+The official MCP server of the Instituto Nacional de Estadística, https://github.com/es-ine/mcp,
+licensed under the European Union Public Licence v. 1.2
+(https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12).
+
+Jovellanos runs it unmodified, as a separate process it talks to over stdio. The Docker image
+built from this repository contains it: the source archive of commit
+814f02bc307bb71631ceb96404156ddbdcb76e4e (tag v1.0.0),
+https://github.com/es-ine/mcp/archive/814f02bc307bb71631ceb96404156ddbdcb76e4e.tar.gz,
+which is its corresponding source, and its Python dependencies, installed from that commit's
+uv.lock, each under its own licence.
+
+-------------------------------------------------------------------------------------------
+Fonts served by the web app (web/dist), SIL Open Font License 1.1
+-------------------------------------------------------------------------------------------
+Bundled from the @fontsource packages, unmodified; the licence text is at
+https://openfontlicense.org/open-font-license-official-text/ and in each package.
+
+- Oswald: Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)
+- EB Garamond: Copyright 2017 The EB Garamond Project Authors
+  (https://github.com/octaviopardo/EBGaramond12)
+- IBM Plex Mono: Copyright 2017 IBM Corp.
+
+-------------------------------------------------------------------------------------------
+tini, MIT
+-------------------------------------------------------------------------------------------
+The Docker image uses tini (https://github.com/krallin/tini), Copyright (c) 2015 Thomas Orozco,
+as its init process.
+
+-------------------------------------------------------------------------------------------
+npm dependencies
+-------------------------------------------------------------------------------------------
+The production dependencies are under permissive licences (MIT, BSD-2-Clause, BSD-3-Clause,
+ISC); each keeps its licence file in node_modules, which the Docker image includes.
+`pnpm licenses list --prod` lists them.
+
+-------------------------------------------------------------------------------------------
+Engraving on the home page, public domain (CC0)
+-------------------------------------------------------------------------------------------
+A cut-out of Rechtvaardigheid (Justitia), engraving by Jacob Matham after Hendrick Goltzius,
+1597, Rijksmuseum, object number RP-P-OB-27.124, from Wikimedia Commons:
+https://commons.wikimedia.org/wiki/File:Rechtvaardigheid_(Justitia),_RP-P-OB-27.124.jpg
+
+-------------------------------------------------------------------------------------------
+INE statistics
+-------------------------------------------------------------------------------------------
+Every figure comes from the Instituto Nacional de Estadística (https://www.ine.es), reused under
+its legal notice (https://www.ine.es/dyngs/AYU/index.htm?cid=125): "Fuente: Sitio web del INE:
+www.ine.es", or "Elaboración propia con datos extraídos del sitio web del INE" for processed
+data. Jovellanos is not an INE product and INE does not take part in or endorse it.

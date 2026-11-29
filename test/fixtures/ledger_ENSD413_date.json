@@ -1,0 +1,27 @@
+{
+  "COD": "ENSD413",
+  "Nombre": "Nulidades. Total Nacional. Dato base. Entre personas de distinto sexo. Total. Total. ",
+  "Unidad": { "Id": 303, "Nombre": "Nulidades", "Codigo": null, "Abrev": null },
+  "Escala": { "Id": 1, "Nombre": " ", "Factor": "1E0", "Codigo": null, "Abrev": null },
+  "Data": [
+    {
+      "Fecha": 1735686000000,
+      "TipoDato": { "Id": 1, "Nombre": "Definitivo", "Codigo": "D" },
+      "Periodo": {
+        "Id": 28,
+        "Valor": 1,
+        "FK_Periodicidad": 12,
+        "Dia_inicio": "1",
+        "Mes_inicio": "1",
+        "Codigo": "01",
+        "Nombre": "A",
+        "Nombre_largo": "Año"
+      },
+      "Anyo": 2025,
+      "NombrePeriodo": "2025",
+      "CodigoPeriodo": "2025",
+      "Valor": 27.0,
+      "Secreto": false
+    }
+  ]
+}

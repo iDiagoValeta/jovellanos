@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": "..",
+    "sourceMap": false,
+    // The bench imports the web's map code, written for a bundler (extensionless imports), and runs
+    // measuring code inside the page (DOM types).
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"]
+  },
+  "include": ["."],
+  "exclude": ["graphs/out"]
+}

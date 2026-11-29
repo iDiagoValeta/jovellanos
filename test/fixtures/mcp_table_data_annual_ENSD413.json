@@ -1,0 +1,69 @@
+{
+  "total_requests_processed": 1,
+  "response_reminder": "ALWAYS include the source of each data item in your response: operation (name and ID), table (name, ID, and URL), and applied filters. If you use multiple tables, indicate it for each data item.",
+  "results": [
+    {
+      "table_id": "20273",
+      "source": {
+        "operation": {
+          "id": "66",
+          "name": "Estadística de Nulidades, Separaciones y Divorcios"
+        },
+        "table": {
+          "id": "20273",
+          "name": "Nulidades entre cónyuges de diferente sexo según nacionalidad y edad del esposo",
+          "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=20273"
+        },
+        "applied_filters": ["754:15668", "756:16420"],
+        "period": "latest 2 period(s) (nult=2)"
+      },
+      "applied_filters": ["754:15668", "756:16420"],
+      "applied_period": "latest 2 period(s) (nult=2)",
+      "total_observations": 1,
+      "results": [
+        {
+          "COD": "ENSD413",
+          "Nombre": "Nulidades. Total Nacional. Dato base. Entre personas de distinto sexo. Total. Total. ",
+          "Unidad": {
+            "Nombre": "Nulidades",
+            "Codigo": null,
+            "Abrev": null
+          },
+          "Escala": {
+            "Nombre": " ",
+            "Factor": "1E0",
+            "Codigo": null
+          },
+          "Data": [
+            {
+              "Fecha": "2025-01-01T00:00:00.000+01:00",
+              "TipoDato": {
+                "Nombre": "Definitivo",
+                "Codigo": "D"
+              },
+              "Periodo": {
+                "Codigo": "01",
+                "Nombre": "A"
+              },
+              "Anyo": 2025,
+              "Valor": 27.0
+            },
+            {
+              "Fecha": "2024-01-01T00:00:00.000+01:00",
+              "TipoDato": {
+                "Nombre": "Definitivo",
+                "Codigo": "D"
+              },
+              "Periodo": {
+                "Codigo": "01",
+                "Nombre": "A"
+              },
+              "Anyo": 2024,
+              "Valor": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

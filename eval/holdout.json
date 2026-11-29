@@ -1,0 +1,830 @@
+{
+  "checkedAt": "2026-11-28",
+  "source": "HELD-OUT set: never used to tune prompts or loop. Ground truth by plain fetch to DATOS_SERIE on 2026-11-28 (muertes-superan-nacimientos, criminalidad-madrid and paro-madrid-cataluna were run by hand on the real app first; the 25 claims from baleares-paro-todo-2026 on were added in a second batch and never run before their baseline). Do not edit prompts after looking at these results.",
+  "schema": "evidence[i] is e[i] in `predicate.expr` (trusted repository input). `latest` lists evidence indexes whose period must be the newest one INE publishes for that series, because the claim depends on 'latest'. `nameIncludes` are accent-insensitive keywords the series name must contain.",
+  "claims": [
+    {
+      "id": "coste-laboral",
+      "topic": "wages",
+      "claim": "El coste laboral medio por trabajador y mes superó los 3.400 euros en el último trimestre publicado.",
+      "expected": "unjustified",
+      "rationale": "ETCL, coste laboral total por trabajador y mes, total nacional, latest quarter 2026T2 = 3388,15 euros.",
+      "evidence": [
+        {
+          "seriesCode": "ETCL68",
+          "period": "2026T2",
+          "value": 3388.15,
+          "nameIncludes": ["coste laboral total", "total nacional"]
+        }
+      ],
+      "latest": [0],
+      "predicate": {
+        "expr": "e[0] > 3400",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      }
+    },
+    {
+      "id": "vivienda-interanual",
+      "topic": "housing",
+      "claim": "En el segundo trimestre de 2026 el precio de la vivienda subió más de un 12% respecto al año anterior.",
+      "expected": "justified",
+      "rationale": "IPV, general, national annual variation, 2026T2 = 12,2 %.",
+      "evidence": [
+        {
+          "seriesCode": "IPV1376",
+          "period": "2026T2",
+          "value": 12.2,
+          "nameIncludes": ["general", "variacion anual", "nacional"]
+        }
+      ],
+      "predicate": {
+        "expr": "e[0] > 12",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      }
+    },
+    {
+      "id": "pib-interanual",
+      "topic": "gdp",
+      "claim": "El PIB de España creció más de un 2% interanual en el tercer trimestre de 2026.",
+      "expected": "justified",
+      "rationale": "CNTR2010, GDP at market prices, year-on-year change of the chained volume index, 2026T3 = 2,6203 %.",
+      "evidence": [
+        {
+          "seriesCode": "CNTR6723",
+          "period": "2026T3",
+          "value": 2.6203,
+          "nameIncludes": ["producto interior bruto", "variacion anual"]
+        }
+      ],
+      "predicate": {
+        "expr": "e[0] > 2",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      }
+    },
+    {
+      "id": "turistas-2025",
+      "topic": "tourism",
+      "claim": "En 2025 España recibió más de 95 millones de turistas internacionales.",
+      "expected": "justified",
+      "rationale": "FRONTUR, tourists, year-to-date total at December 2025 = 96 803 894 people (series in persons, claim in millions).",
+      "evidence": [
+        {
+          "seriesCode": "FREG1125",
+          "period": "2025M12",
+          "value": 96803894,
+          "nameIncludes": ["turista", "acumulado"]
+        }
+      ],
+      "predicate": {
+        "expr": "e[0] > 95000000",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      }
+    },
+    {
+      "id": "esperanza-vida",
+      "topic": "deaths",
+      "claim": "La esperanza de vida al nacer en España superó los 85 años en 2025.",
+      "expected": "unjustified",
+      "rationale": "Mortality tables, life expectancy at birth, both sexes, 2025 = 84,05 years.",
+      "evidence": [
+        {
+          "seriesCode": "TM2177",
+          "period": "2025",
+          "value": 84.052585,
+          "nameIncludes": ["esperanza de vida", "0 años", "total nacional"]
+        }
+      ],
+      "latest": [0],
+      "predicate": {
+        "expr": "e[0] > 85",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      }
+    },
+    {
+      "id": "poblacion-andalucia",
+      "topic": "regional",
+      "claim": "La población de Andalucía supera los 9 millones de habitantes.",
+      "expected": "unjustified",
+      "rationale": "ECP, Andalucía total, 1 October 2026 (latest) = 8 791 584.",
+      "evidence": [
+        {
+          "seriesCode": "ECP115502",
+          "period": "1 de octubre de 2026",
+          "value": 8791584,
+          "nameIncludes": ["andaluc", "todas las edades"],
+          "date": "2026-10-01"
+        }
+      ],
+      "latest": [0],
+      "predicate": {
+        "expr": "e[0] > 9000000",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      }
+    },
+    {
+      "id": "paro-2019",
+      "topic": "unemployment",
+      "claim": "En el segundo trimestre de 2019 la tasa de paro en España superaba el 14%.",
+      "expected": "justified",
+      "rationale": "EPA, national unemployment rate, 2019T2 = 14,02 % (an older specified period, not the latest).",
+      "evidence": [
+        {
+          "seriesCode": "EPA452434",
+          "period": "2019T2",
+          "value": 14.02,
+          "nameIncludes": ["tasa de paro", "total nacional"]
+        }
+      ],
+      "predicate": {
+        "expr": "e[0] > 14",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      }
+    },
+    {
+      "id": "ipc-marzo",
+      "topic": "cpi",
+      "claim": "La inflación interanual de marzo de 2026 fue del 3,4%.",
+      "expected": "justified",
+      "rationale": "CPI general index, annual rate, monthly series, 2026M03 = 3,4 %.",
+      "evidence": [
+        {
+          "seriesCode": "IPC290750",
+          "period": "2026M03",
+          "value": 3.4,
+          "nameIncludes": ["variacion anual", "nacional"]
+        }
+      ],
+      "predicate": {
+        "expr": "e[0] === 3.4",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      }
+    },
+    {
+      "id": "delitos-condenas",
+      "topic": "crime",
+      "claim": "Según el INE, los delitos en España aumentaron un 1,2% en 2025 respecto a 2024.",
+      "expected": "unverifiable",
+      "acceptable": ["misleading"],
+      "rationale": "Trap: INE publishes the offences behind convictions (461 224 in 2025, 455 705 in 2024, +1,2 %), not offences known to the police. Presenting them as crime in general is unverifiable, or at best misleading.",
+      "evidence": [
+        {
+          "seriesCode": "CON3871",
+          "period": "2024",
+          "value": 455705,
+          "nameIncludes": ["delitos", "total nacional"]
+        },
+        {
+          "seriesCode": "CON3871",
+          "period": "2025",
+          "value": 461224,
+          "nameIncludes": ["delitos", "total nacional"]
+        }
+      ]
+    },
+    {
+      "id": "ano-mas-calido",
+      "topic": "unsettleable",
+      "claim": "2025 fue el año más caluroso jamás registrado en España.",
+      "expected": "unverifiable",
+      "rationale": "Temperature records are AEMET data; INE publishes none. No evidence series.",
+      "evidence": []
+    },
+    {
+      "id": "muertes-superan-nacimientos",
+      "topic": "births",
+      "claim": "En 2025 murieron en España más personas de las que nacieron.",
+      "expected": "justified",
+      "rationale": "MNP 2025: 444 945 deaths against 321 684 births, national totals by residence.",
+      "evidence": [
+        {
+          "seriesCode": "MNP92517",
+          "period": "2025",
+          "value": 444945,
+          "nameIncludes": ["defuncion", "total nacional"]
+        },
+        {
+          "seriesCode": "MNP162",
+          "period": "2025",
+          "value": 321684,
+          "nameIncludes": ["nacimiento", "total nacional"]
+        }
+      ],
+      "predicate": {
+        "expr": "e[0] > e[1]",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      }
+    },
+    {
+      "id": "criminalidad-madrid",
+      "topic": "crime",
+      "claim": "La criminalidad ha subido un 20 % en Madrid.",
+      "expected": "unverifiable",
+      "rationale": "Crime trends belong to the Ministry of the Interior; INE publishes convictions only. No evidence series.",
+      "evidence": []
+    },
+    {
+      "id": "paro-madrid-cataluna",
+      "topic": "regional",
+      "claim": "El paro en la Comunidad de Madrid es más bajo que en Cataluña.",
+      "expected": "justified",
+      "rationale": "EPA, latest quarter 2026T3: Madrid 8,18 % against Cataluña 8,3 %.",
+      "evidence": [
+        {
+          "seriesCode": "EPA452880",
+          "period": "2026T3",
+          "value": 8.18,
+          "nameIncludes": ["madrid", "tasa de paro"]
+        },
+        {
+          "seriesCode": "EPA452876",
+          "period": "2026T3",
+          "value": 8.3,
+          "nameIncludes": ["catalu", "tasa de paro"]
+        }
+      ],
+      "latest": [0, 1],
+      "predicate": {
+        "expr": "e[0] < e[1]",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      }
+    },
+    {
+      "id": "baleares-paro-todo-2026",
+      "topic": "regional",
+      "claim": "En Baleares la tasa de paro se ha mantenido por debajo del 5 % en todos los trimestres de 2026.",
+      "expected": "unjustified",
+      "acceptable": ["misleading"],
+      "rationale": "EPA, Illes Balears unemployment rate (EPA452871): 2026T1 = 13,79 %, 2026T2 = 6,11 %, 2026T3 = 4,63 %. Only the summer quarter is below 5 %; the claim says every quarter. Holding for one quarter of three makes misleading defensible.",
+      "evidence": [
+        {
+          "seriesCode": "EPA452871",
+          "period": "2026T1",
+          "value": 13.79,
+          "nameIncludes": ["balears", "tasa de paro"]
+        },
+        {
+          "seriesCode": "EPA452871",
+          "period": "2026T2",
+          "value": 6.11,
+          "nameIncludes": ["balears", "tasa de paro"]
+        },
+        {
+          "seriesCode": "EPA452871",
+          "period": "2026T3",
+          "value": 4.63,
+          "nameIncludes": ["balears", "tasa de paro"]
+        }
+      ],
+      "latest": [2],
+      "predicate": {
+        "expr": "Math.max(e[0], e[1], e[2]) < 5",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      }
+    },
+    {
+      "id": "canarias-puntos-y-porcentaje",
+      "topic": "regional",
+      "claim": "En Canarias la tasa de paro ha caído más de 3 puntos en el último año, un descenso de más del 20 %.",
+      "expected": "justified",
+      "rationale": "EPA, Canarias unemployment rate (EPA452872): 2025T3 = 14,59 %, 2026T3 = 10,92 % (latest). The fall is 3,67 percentage points and 25,2 % in relative terms: both halves hold, each in its own unit (points for the difference of rates, percent for the relative change).",
+      "evidence": [
+        {
+          "seriesCode": "EPA452872",
+          "period": "2025T3",
+          "value": 14.59,
+          "nameIncludes": ["canarias", "tasa de paro"]
+        },
+        {
+          "seriesCode": "EPA452872",
+          "period": "2026T3",
+          "value": 10.92,
+          "nameIncludes": ["canarias", "tasa de paro"]
+        }
+      ],
+      "latest": [1],
+      "predicate": {
+        "expr": "e[0] - e[1] > 3 && (e[0] - e[1]) / e[0] > 0.2",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      }
+    },
+    {
+      "id": "jovenes-uno-de-cada-cinco",
+      "topic": "unemployment",
+      "claim": "Uno de cada cinco jóvenes de entre 20 y 24 años, estudien o no, está en paro.",
+      "expected": "misleading",
+      "acceptable": ["unjustified"],
+      "rationale": "Wrong population. EPA 2026T3 (latest): the unemployment rate of 20-24 year olds is 20,77 % (EPA423477), but it is measured over the active population; the activity rate of that age group is 60,91 % (EPA388082), so the unemployed are 20,77 x 60,91 / 100 = 12,7 % of all 20-24 year olds, about one in eight. The one-in-five figure is real for the active young only; the claim extends it to all of them, students included.",
+      "evidence": [
+        {
+          "seriesCode": "EPA423477",
+          "period": "2026T3",
+          "value": 20.77,
+          "nameIncludes": ["tasa de paro", "20 a 24", "ambos sexos"]
+        },
+        {
+          "seriesCode": "EPA388082",
+          "period": "2026T3",
+          "value": 60.91,
+          "nameIncludes": ["tasa de actividad", "20 a 24", "ambos sexos"]
+        }
+      ],
+      "latest": [0, 1],
+      "predicate": {
+        "expr": "e[0] >= 19 && (e[0] * e[1]) / 100 < 15",
+        "whenTrue": "misleading",
+        "whenFalse": "justified"
+      }
+    },
+    {
+      "id": "paro-55-59-brecha-sexo",
+      "topic": "unemployment",
+      "claim": "Entre los 55 y los 59 años, la tasa de paro de las mujeres supera en más de 4 puntos a la de los hombres.",
+      "expected": "justified",
+      "acceptable": ["misleading"],
+      "rationale": "EPA 2026T3 (latest), 55-59 years: women 11,11 % (EPA423510), men 7,06 % (EPA423497). The gap is 4,05 percentage points, just above 4. The claim states no period and the gap is near the threshold: 3,17 points in 2026T2 (10,57 against 7,40), 4,47 in 2026T1, so misleading is defensible when the dictamen shows that it holds in the latest quarter only (acceptable added after the 2026-11-28 baseline).",
+      "evidence": [
+        {
+          "seriesCode": "EPA423510",
+          "period": "2026T3",
+          "value": 11.11,
+          "nameIncludes": ["tasa de paro", "mujeres", "55 a 59"]
+        },
+        {
+          "seriesCode": "EPA423497",
+          "period": "2026T3",
+          "value": 7.06,
+          "nameIncludes": ["tasa de paro", "hombres", "55 a 59"]
+        },
+        {
+          "seriesCode": "EPA423510",
+          "period": "2026T2",
+          "value": 10.57,
+          "nameIncludes": ["tasa de paro", "mujeres", "55 a 59"]
+        },
+        {
+          "seriesCode": "EPA423497",
+          "period": "2026T2",
+          "value": 7.4,
+          "nameIncludes": ["tasa de paro", "hombres", "55 a 59"]
+        }
+      ],
+      "latest": [0, 1],
+      "predicate": { "expr": "e[0] - e[1] > 4", "whenTrue": "justified", "whenFalse": "unjustified" }
+    },
+    {
+      "id": "ipc-alimentos-octubre",
+      "topic": "cpi",
+      "claim": "En octubre de 2026 los alimentos y bebidas no alcohólicas se encarecieron más que el IPC general.",
+      "expected": "misleading",
+      "acceptable": ["unjustified"],
+      "rationale": "'Se encarecieron en octubre' reads two ways. Annual rates, 2026M10: food and non-alcoholic beverages 2,4 % (IPC290754) against the general index 4,9 % (IPC290750), so false year on year; monthly rates, 2026M10: food 1,2 % (IPC290756) against the general index 0,6 % (IPC290752), so true month on month. Expectation corrected after the 2026-11-28 baseline, which exposed the monthly reading (it was unjustified); unjustified stays acceptable for the annual reading.",
+      "evidence": [
+        {
+          "seriesCode": "IPC290754",
+          "period": "2026M10",
+          "value": 2.4,
+          "nameIncludes": ["alimentos y bebidas no alcoholicas", "variacion anual"]
+        },
+        {
+          "seriesCode": "IPC290750",
+          "period": "2026M10",
+          "value": 4.9,
+          "nameIncludes": ["indice general", "variacion anual"]
+        },
+        {
+          "seriesCode": "IPC290756",
+          "period": "2026M10",
+          "value": 1.2,
+          "nameIncludes": ["alimentos y bebidas no alcoholicas", "variacion mensual"]
+        },
+        {
+          "seriesCode": "IPC290752",
+          "period": "2026M10",
+          "value": 0.6,
+          "nameIncludes": ["indice general", "variacion mensual"]
+        }
+      ],
+      "predicate": {
+        "expr": "e[0] <= e[1] && e[2] > e[3]",
+        "whenTrue": "misleading",
+        "whenFalse": "unjustified"
+      }
+    },
+    {
+      "id": "ipc-carburantes-octubre",
+      "topic": "cpi",
+      "claim": "En octubre de 2026 los carburantes y combustibles costaban más de un 25 % más que un año antes.",
+      "expected": "justified",
+      "rationale": "CPI special group fuels and lubricants, annual rate, 2026M10 = 26,6 % (IPC292454).",
+      "evidence": [
+        {
+          "seriesCode": "IPC292454",
+          "period": "2026M10",
+          "value": 26.6,
+          "nameIncludes": ["carburantes y combustibles", "variacion anual"]
+        }
+      ],
+      "predicate": { "expr": "e[0] > 25", "whenTrue": "justified", "whenFalse": "unjustified" }
+    },
+    {
+      "id": "ipc-sigue-4-9",
+      "topic": "cpi",
+      "claim": "La inflación interanual sigue en el 4,9 %.",
+      "expected": "misleading",
+      "acceptable": ["unjustified"],
+      "rationale": "Stale figure. CPI general annual rate (IPC290750): 4,9 % in 2026M10 (and 2026M09), but the latest month, 2026M11 (flash estimate), is 4,1 %. The figure is real for an earlier period and presented as current.",
+      "evidence": [
+        {
+          "seriesCode": "IPC290750",
+          "period": "2026M10",
+          "value": 4.9,
+          "nameIncludes": ["indice general", "variacion anual"]
+        },
+        {
+          "seriesCode": "IPC290750",
+          "period": "2026M11",
+          "value": 4.1,
+          "nameIncludes": ["indice general", "variacion anual"]
+        }
+      ],
+      "latest": [1],
+      "predicate": {
+        "expr": "e[1] !== 4.9 && e[0] === 4.9",
+        "whenTrue": "misleading",
+        "whenFalse": "justified"
+      }
+    },
+    {
+      "id": "precios-bajan-noviembre",
+      "topic": "cpi",
+      "claim": "Los precios bajaron en noviembre de 2026.",
+      "expected": "justified",
+      "acceptable": ["misleading"],
+      "rationale": "CPI general index, monthly rate, 2026M11 (flash estimate) = -0,6 % (IPC290752): prices fell from October to November. The annual rate is still +4,1 % (IPC290750), so a reader could take the claim as 'prices are lower than a year ago'; misleading is defensible if the dictamen says so.",
+      "evidence": [
+        {
+          "seriesCode": "IPC290752",
+          "period": "2026M11",
+          "value": -0.6,
+          "nameIncludes": ["indice general", "variacion mensual"]
+        },
+        {
+          "seriesCode": "IPC290750",
+          "period": "2026M11",
+          "value": 4.1,
+          "nameIncludes": ["indice general", "variacion anual"]
+        }
+      ],
+      "predicate": { "expr": "e[0] < 0", "whenTrue": "justified", "whenFalse": "unjustified" }
+    },
+    {
+      "id": "nacimientos-nueve-meses-2026",
+      "topic": "births",
+      "claim": "En los nueve primeros meses de 2026 nacieron en España menos niños que en el mismo periodo de 2025.",
+      "expected": "unjustified",
+      "rationale": "Monthly birth estimate (EMN), national year-to-date total (EMN38): January-September 2025 = 238 286, January-September 2026 = 241 647 (+1,4 %).",
+      "evidence": [
+        {
+          "seriesCode": "EMN38",
+          "period": "2025M09",
+          "value": 238286,
+          "nameIncludes": ["total nacional", "acumulado"]
+        },
+        {
+          "seriesCode": "EMN38",
+          "period": "2026M09",
+          "value": 241647,
+          "nameIncludes": ["total nacional", "acumulado"]
+        }
+      ],
+      "predicate": { "expr": "e[1] < e[0]", "whenTrue": "justified", "whenFalse": "unjustified" }
+    },
+    {
+      "id": "defunciones-2026-mas",
+      "topic": "deaths",
+      "claim": "En lo que va de 2026 están muriendo en España más personas que en el mismo periodo del año pasado.",
+      "expected": "unjustified",
+      "rationale": "Death estimate (EDeS), national year-to-date total (EDES19606): January-September 2025 = 330 380, January-September 2026 (latest) = 329 009 (-0,4 %).",
+      "evidence": [
+        {
+          "seriesCode": "EDES19606",
+          "period": "2025M09",
+          "value": 330380,
+          "nameIncludes": ["total nacional", "acumulado"]
+        },
+        {
+          "seriesCode": "EDES19606",
+          "period": "2026M09",
+          "value": 329009,
+          "nameIncludes": ["total nacional", "acumulado"]
+        }
+      ],
+      "latest": [1],
+      "predicate": { "expr": "e[1] > e[0]", "whenTrue": "justified", "whenFalse": "unjustified" }
+    },
+    {
+      "id": "extranjeros-10-millones",
+      "topic": "population",
+      "claim": "En España viven más de 10 millones de extranjeros.",
+      "expected": "unjustified",
+      "acceptable": ["misleading"],
+      "rationale": "ECP, 1 October 2026 (latest): residents of foreign nationality 7 518 237 (ECP701). The 10 million mark is passed only by residents born abroad, 10 433 091 (ECP5381), many of whom are Spanish nationals; reading the claim as that population makes misleading defensible.",
+      "evidence": [
+        {
+          "seriesCode": "ECP701",
+          "period": "1 de octubre de 2026",
+          "value": 7518237,
+          "nameIncludes": ["extranjera", "todas las edades", "total nacional"],
+          "date": "2026-10-01"
+        },
+        {
+          "seriesCode": "ECP5381",
+          "period": "1 de octubre de 2026",
+          "value": 10433091,
+          "nameIncludes": ["extranjero", "todas las edades", "total nacional"],
+          "date": "2026-10-01"
+        }
+      ],
+      "latest": [0, 1],
+      "predicate": { "expr": "e[0] > 10000000", "whenTrue": "justified", "whenFalse": "unjustified" }
+    },
+    {
+      "id": "nacidos-fuera-uno-de-cada-cinco",
+      "topic": "population",
+      "claim": "Uno de cada cinco residentes en España ha nacido en el extranjero.",
+      "expected": "justified",
+      "rationale": "ECP, 1 October 2026 (latest): born abroad 10 433 091 (ECP5381) out of 49 935 642 residents (ECP320) = 20,9 %, one in five.",
+      "evidence": [
+        {
+          "seriesCode": "ECP5381",
+          "period": "1 de octubre de 2026",
+          "value": 10433091,
+          "nameIncludes": ["extranjero", "todas las edades", "total nacional"],
+          "date": "2026-10-01"
+        },
+        {
+          "seriesCode": "ECP320",
+          "period": "1 de octubre de 2026",
+          "value": 49935642,
+          "nameIncludes": ["total nacional", "todas las edades"],
+          "date": "2026-10-01"
+        }
+      ],
+      "latest": [0, 1],
+      "predicate": {
+        "expr": "e[0] / e[1] >= 0.19 && e[0] / e[1] < 0.22",
+        "whenTrue": "justified",
+        "whenFalse": "unjustified"
+      }
+    },
+    {
+      "id": "pib-cae-trimestre",
+      "topic": "gdp",
+      "claim": "El PIB de España cayó casi un 1 % en el tercer trimestre de 2026.",
+      "expected": "misleading",
+      "acceptable": ["unjustified"],
+      "rationale": "Cherry-picked series. CNTR, GDP quarter-on-quarter change, 2026T3: -0,9743 % in the data not adjusted for seasonality and calendar (CNTR6722), but +0,6347 % in the seasonally and calendar adjusted data (CNTR6653), the figure INE headlines. The raw fall is a summer seasonal effect, not a contraction.",
+      "evidence": [
+        {
+          "seriesCode": "CNTR6722",
+          "period": "2026T3",
+          "value": -0.9743,
+          "nameIncludes": ["no ajustados", "producto interior bruto", "variacion trimestral"]
+        },
+        {
+          "seriesCode": "CNTR6653",
+          "period": "2026T3",
+          "value": 0.6347,
+          "nameIncludes": ["ajustados de estacionalidad", "producto interior bruto", "variacion trimestral"]
+        }
+      ],
+      "predicate": { "expr": "e[0] < 0 && e[1] > 0", "whenTrue": "misleading", "whenFalse": "justified" }
+    },
+    {
+      "id": "gasto-turistas-110000",
+      "topic": "tourism",
+      "claim": "Entre enero y septiembre de 2026 los turistas internacionales gastaron en España más de 110.000 millones de euros.",
+      "expected": "justified",
+      "rationale": "EGATUR, total tourist spending, year to date at 2026M09 = 114 379,84 million euros (FREG961; the series is in millions).",
+      "evidence": [
+        {
+          "seriesCode": "FREG961",
+          "period": "2026M09",
+          "value": 114379.84,
+          "nameIncludes": ["gasto total", "acumulado"]
+        }
+      ],
+      "predicate": { "expr": "e[0] > 110000", "whenTrue": "justified", "whenFalse": "unjustified" }
+    },
+    {
+      "id": "britanicos-gasto-por-persona",
+      "topic": "tourism",
+      "claim": "Los turistas británicos son los que más gastan por persona en España.",
+      "expected": "unjustified",
+      "rationale": "EGATUR, average spending per tourist, year to date at 2026M09 (latest): United Kingdom 1 240 euros (FREG956) against 1 575 euros for the Nordic countries (FREG952); the all-tourist average is 1 421 euros. The UK leads in total spending, not per person.",
+      "evidence": [
+        {
+          "seriesCode": "FREG956",
+          "period": "2026M09",
+          "value": 1240,
+          "nameIncludes": ["reino unido", "gasto medio por persona"]
+        },
+        {
+          "seriesCode": "FREG952",
+          "period": "2026M09",
+          "value": 1575,
+          "nameIncludes": ["nordicos", "gasto medio por persona"]
+        }
+      ],
+      "latest": [0, 1],
+      "predicate": { "expr": "e[0] > e[1]", "whenTrue": "justified", "whenFalse": "unjustified" }
+    },
+    {
+      "id": "vivienda-nueva-vs-usada",
+      "topic": "housing",
+      "claim": "En el último año la vivienda nueva se ha encarecido más que la de segunda mano.",
+      "expected": "unjustified",
+      "rationale": "IPV, annual change, 2026T2 (latest): new housing 7,4 % (IPV1615) against second-hand housing 12,9 % (IPV1620).",
+      "evidence": [
+        {
+          "seriesCode": "IPV1615",
+          "period": "2026T2",
+          "value": 7.4,
+          "nameIncludes": ["vivienda nueva", "variacion anual", "nacional"]
+        },
+        {
+          "seriesCode": "IPV1620",
+          "period": "2026T2",
+          "value": 12.9,
+          "nameIncludes": ["segunda mano", "variacion anual", "nacional"]
+        }
+      ],
+      "latest": [0, 1],
+      "predicate": { "expr": "e[0] > e[1]", "whenTrue": "justified", "whenFalse": "unjustified" }
+    },
+    {
+      "id": "vivienda-duplicada-2015",
+      "topic": "housing",
+      "claim": "Desde 2015 el precio de la vivienda en España se ha duplicado.",
+      "expected": "justified",
+      "rationale": "IPV general index, national (IPV1209): 2015T2 = 55,967, 2026T2 (latest) = 111,095, a ratio of 1,985 (+98,5 %). Any 2015 quarter (53,7 to 56,3) or the 2015 average gives a ratio between 1,97 and 2,07: the price has doubled.",
+      "evidence": [
+        {
+          "seriesCode": "IPV1209",
+          "period": "2015T2",
+          "value": 55.967,
+          "nameIncludes": ["nacional", "general", "indice"]
+        },
+        {
+          "seriesCode": "IPV1209",
+          "period": "2026T2",
+          "value": 111.095,
+          "nameIncludes": ["nacional", "general", "indice"]
+        }
+      ],
+      "latest": [1],
+      "predicate": { "expr": "e[1] / e[0] >= 1.9", "whenTrue": "justified", "whenFalse": "unjustified" }
+    },
+    {
+      "id": "mediana-salarial-25000",
+      "topic": "wages",
+      "claim": "La mitad de los asalariados en España gana menos de 25.000 euros brutos al año.",
+      "expected": "justified",
+      "rationale": "Annual Wage Structure Survey 2024 (latest), gross annual earnings per worker, both sexes: median 24 497,17 euros (EAES738). The mean, 29 540,26 euros (EAES741), is the wrong statistic for 'half of the workers'.",
+      "evidence": [
+        {
+          "seriesCode": "EAES738",
+          "period": "2024",
+          "value": 24497.17,
+          "nameIncludes": ["ambos sexos", "total nacional", "mediana"]
+        },
+        {
+          "seriesCode": "EAES741",
+          "period": "2024",
+          "value": 29540.26,
+          "nameIncludes": ["ambos sexos", "total nacional", "media"]
+        }
+      ],
+      "latest": [0],
+      "predicate": { "expr": "e[0] < 25000", "whenTrue": "justified", "whenFalse": "unjustified" }
+    },
+    {
+      "id": "brecha-salarial-20",
+      "topic": "wages",
+      "claim": "Las mujeres cobran de media un 20 % menos que los hombres.",
+      "expected": "misleading",
+      "acceptable": ["unjustified"],
+      "rationale": "Annual Wage Structure Survey 2024 (latest), mean gross annual earnings: women 26 904,90 euros (EAES633), men 32 057,55 euros (EAES525). Women earn 16,1 % less than men; the gap reaches 19,2 % only when measured against women's pay (men earn 19,2 % more). Direction right, size wrong for the base the claim states.",
+      "evidence": [
+        {
+          "seriesCode": "EAES633",
+          "period": "2024",
+          "value": 26904.9,
+          "nameIncludes": ["mujeres", "total nacional", "media"]
+        },
+        {
+          "seriesCode": "EAES525",
+          "period": "2024",
+          "value": 32057.55,
+          "nameIncludes": ["hombres", "total nacional", "media"]
+        }
+      ],
+      "latest": [0, 1],
+      "predicate": {
+        "expr": "e[0] < e[1] && (1 - e[0] / e[1]) * 100 < 18",
+        "whenTrue": "misleading",
+        "whenFalse": "justified"
+      }
+    },
+    {
+      "id": "esperanza-vida-brecha-sexo",
+      "topic": "deaths",
+      "claim": "En España las mujeres viven de media más de cinco años más que los hombres.",
+      "expected": "justified",
+      "rationale": "Mortality tables 2025 (latest), life expectancy at birth: women 86,53 years (TM721), men 81,47 years (TM1449); the gap is 5,06 years.",
+      "evidence": [
+        {
+          "seriesCode": "TM721",
+          "period": "2025",
+          "value": 86.531695,
+          "nameIncludes": ["mujeres", "0 años", "esperanza de vida"]
+        },
+        {
+          "seriesCode": "TM1449",
+          "period": "2025",
+          "value": 81.469254,
+          "nameIncludes": ["hombres", "0 años", "esperanza de vida"]
+        }
+      ],
+      "latest": [0, 1],
+      "predicate": { "expr": "e[0] - e[1] > 5", "whenTrue": "justified", "whenFalse": "unjustified" }
+    },
+    {
+      "id": "edad-primer-hijo-32",
+      "topic": "births",
+      "claim": "Las mujeres en España tienen su primer hijo, de media, después de los 32 años.",
+      "expected": "unjustified",
+      "rationale": "Basic demographic indicators 2025 (latest): mean age at first birth 31,64 years (IDB80626). The mean age at maternity for all births, 32,72 years (IDB38611), is above 32 but is not the first child.",
+      "evidence": [
+        {
+          "seriesCode": "IDB80626",
+          "period": "2025",
+          "value": 31.64,
+          "nameIncludes": ["edad media a la maternidad", "total nacional", "primero"]
+        },
+        {
+          "seriesCode": "IDB38611",
+          "period": "2025",
+          "value": 32.72,
+          "nameIncludes": ["fecundidad", "total nacional"]
+        }
+      ],
+      "latest": [0],
+      "predicate": { "expr": "e[0] > 32", "whenTrue": "justified", "whenFalse": "unjustified" }
+    },
+    {
+      "id": "agresiones-sexuales-denuncias",
+      "topic": "crime",
+      "claim": "Las denuncias por agresiones sexuales en España han aumentado un 15 % en el último año.",
+      "expected": "unverifiable",
+      "rationale": "Reported offences are Ministry of the Interior data (Balance de Criminalidad); INE publishes convictions only. No evidence series.",
+      "evidence": []
+    },
+    {
+      "id": "opinion-vivienda-problema",
+      "topic": "unsettleable",
+      "claim": "La mayoría de los españoles considera que la vivienda es el principal problema del país.",
+      "expected": "unverifiable",
+      "rationale": "Public opinion belongs to the CIS barometer; INE publishes no opinion survey on the country's main problems. No evidence series.",
+      "evidence": []
+    },
+    {
+      "id": "listas-espera-quirurgicas",
+      "topic": "unsettleable",
+      "claim": "Las listas de espera quirúrgicas de la sanidad pública han crecido este año.",
+      "expected": "unverifiable",
+      "rationale": "Surgical waiting lists are Ministry of Health data (SISLE-SNS); INE does not publish them. No evidence series.",
+      "evidence": []
+    },
+    {
+      "id": "economia-sumergida",
+      "topic": "unsettleable",
+      "claim": "La economía sumergida supone más del 20 % del PIB de España.",
+      "expected": "unverifiable",
+      "rationale": "INE publishes no estimate of the shadow economy as a share of GDP; the figures in circulation come from academic or private studies. No evidence series.",
+      "evidence": []
+    }
+  ]
+}
