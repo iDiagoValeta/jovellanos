@@ -195,7 +195,8 @@ ul,
 ol {
   list-style: none;
 }
-img {
+img,
+video {
   display: block;
   max-width: 100%;
   height: auto;
@@ -204,15 +205,13 @@ a {
   color: inherit;
 }
 /* Links inside running text: the accent, with a thin underline. */
-.more a,
-.credits a {
+:is(.more, .credits, figcaption) a {
   color: var(--accent-ink);
   text-decoration-thickness: 1px;
   text-decoration-color: color-mix(in srgb, var(--accent-ink) 45%, transparent);
   text-underline-offset: 4px;
 }
-.more a:where(:hover),
-.credits a:where(:hover) {
+:is(.more, .credits, figcaption) a:where(:hover) {
   text-decoration-color: currentColor;
 }
 button {
@@ -671,10 +670,8 @@ main:has(.screen:target) #inicio:not(:target) {
  * stacked in one box so that at rest they are the print exactly. The beam hangs from the fingers
  * and sways a degree or so; each pan hangs from its end of the beam and follows a little late. The
  * moving parts carry their own paper where they cross the arm, and under it the arm's hatching
- * goes on, so a sway never opens a gap. The arm fades out where it leaves the print.
- *
- * Two framings: the whole figure (.art-whole) and the scales alone (.art-scales), the same layers
- * without the arm, boxed to the scales' own outline plus room for the swing.
+ * goes on, so a sway never opens a gap. The arm fades out where it leaves the print. Every screen
+ * that has the engraving shows the whole figure (.art-whole), never the scales alone.
  */
 .art {
   position: relative;
@@ -685,10 +682,6 @@ main:has(.screen:target) #inicio:not(:target) {
 .art-whole {
   width: var(--art-w);
   aspect-ratio: 1251 / 1779;
-}
-.art-scales {
-  width: var(--art-w);
-  aspect-ratio: 1114 / 1520;
 }
 .rig,
 .ly,
@@ -719,16 +712,6 @@ main:has(.screen:target) #inicio:not(:target) {
 }
 .rig > * {
   inset: 4.5455%;
-}
-.art-scales .rig {
-  inset: auto;
-  left: -6.7953%;
-  top: -22.763%;
-  width: 122.298%;
-  height: 127.039%;
-}
-.art-scales .rig > * {
-  inset: 3.9358% 4.0884%;
 }
 .ly {
   display: block;
@@ -857,7 +840,7 @@ main:has(.screen:target) #inicio:not(:target) {
   color: var(--faint);
 }
 
-/* ---- 02 how it works: four short steps and one capture ---- */
+/* ---- 02 how it works: four short steps and the demo video ---- */
 .steps {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -920,6 +903,16 @@ figcaption {
   }
 }
 .shot-wide {
+  display: none;
+}
+/* The demo fills its frame at 16:9, on the paper until its poster arrives. */
+.demo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--panel);
+}
+/* Without JavaScript the video has no source: only the link under it shows, and opens the file. */
+:where(:root:not(.js)) .shot-wide .frame {
   display: none;
 }
 /*
@@ -1165,8 +1158,8 @@ pre {
 /*
  * ---- phones and tablets (< 900): one column, the art above the words ----
  * The home engraving is sized by what the screen's height leaves (the narrower the screen, the
- * taller its words); the scales head the conversation, and on tablets the credits, when there is
- * room. Limits, with the most to read, keep the whole figure for tablets only.
+ * taller its words). The conversation, the limits and the credits, with more to read, keep the
+ * whole figure for tall tablets only; on phones they show no engraving rather than part of one.
  */
 @media (max-width: 899px) {
   .art {
@@ -1180,7 +1173,9 @@ pre {
   }
   /* The scales, not the box, sit on the centre line: the arm trails off to the right. */
   .s-home .art,
-  .s-limits .art {
+  .s-talk .art,
+  .s-limits .art,
+  .s-credits .art {
     translate: 6% 0;
   }
   .s-home .hero-text {
@@ -1190,20 +1185,13 @@ pre {
     justify-content: center;
   }
   .s-talk,
+  .s-limits,
   .s-credits {
-    --art-w: clamp(64px, (100dvh - 720px) * 0.9, 220px);
-  }
-  .s-limits {
     --art-w: clamp(100px, (100dvh - 700px) * 0.703, 300px);
   }
 }
-@media (max-width: 899px) and (max-height: 799px) {
-  .s-talk .art,
-  .s-credits .art {
-    display: none;
-  }
-}
 @media (max-width: 599px), (max-width: 899px) and (max-height: 899px) {
+  .s-talk .art,
   .s-limits .art,
   .s-credits .art {
     display: none;
@@ -1336,12 +1324,10 @@ pre {
   }
   /* The art's height is what the screen leaves; its width never exceeds its column. */
   .s-home,
-  .s-limits {
-    --art-w: min(100%, var(--free) * 0.703, 600px);
-  }
   .s-talk,
+  .s-limits,
   .s-credits {
-    --art-w: min(100%, var(--free) * 0.86 * 0.733, 460px);
+    --art-w: min(100%, var(--free) * 0.703, 600px);
   }
   .s-how .steps {
     grid-template-columns: minmax(0, 1fr);
