@@ -27,18 +27,18 @@
     "test:e2e": "pnpm build && playwright test"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.11",
+    "@hono/node-server": "^2.1.13",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "hono": "^4.13.22",
+    "hono": "^5.0.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@biomejs/biome": "^2.6.9",
-    "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.10",
+    "@biomejs/biome": "^2.6.11",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }
